@@ -280,13 +280,21 @@ const SERIES = [
     ]},
   { id:'de-ensomme', name:'De Ensomme', cat:'fiktion', genre:'Krimi', face:'serif',
     blurb:'', status:'Under udvikling', range:'Bind I',
-    books:[ {n:'I', title:'Kyllingefangeren', wip:true} ]},
+    books:[ {n:'I', title:'Kyllingefangeren', wip:true, cover:'de-ensomme-kyllingefangeren.jpg', alt:'Kyllingefangeren, De Ensomme bind I — en sammenkrøbet kylling i en lysstribe, skyggen af en mand bag den'} ]},
   { id:'oliver', name:'Oliver fra Lyngby', sub:'Den Kognitive Gæld', cat:'fiktion', genre:'Romantrilogi', face:'serif',
     blurb:'', status:'Under udvikling', range:'Bind I–III',
-    books:[ {n:'I', title:'Belønningen'}, {n:'II', title:'Tolerancen'}, {n:'III', title:'Kontrollen'} ]},
+    books:[
+      {n:'I',   title:'Belønningen', cover:'oliver-belonningen.jpg', alt:'Belønningen, Oliver fra Lyngby bind I — mand set bagfra på en villavej i skumringen, oplyst kontor i vinduet'},
+      {n:'II',  title:'Tolerancen', cover:'oliver-tolerancen.jpg',  alt:'Tolerancen, Oliver fra Lyngby bind II — udmattet mand i en kontorstol bag glasvæg'},
+      {n:'III', title:'Kontrollen', cover:'oliver-kontrollen.jpg',  alt:'Kontrollen, Oliver fra Lyngby bind III — mand der sidder på en bådebro ved en sø i tusmørke'}
+    ]},
   { id:'anders', name:'Anders', cat:'non-fiktion', genre:'Fortællende non-fiktion', face:'serif',
     blurb:'', status:'Under udvikling', range:'Del I–III',
-    books:[ {n:'I', title:'Skrøbeligheden'}, {n:'II', title:'Sporet'}, {n:'III', title:'Exit'} ]}
+    books:[
+      {n:'I',   title:'Skrøbeligheden', cover:'anders-besvaerligt.jpg', alt:'Forside: Hvorfor er alt blevet så besværligt? — mand på en stige med en smart-pære og en manual'},
+      {n:'II',  title:'Sporet', cover:'anders-effektivt.jpg',   alt:'Forside: Hvorfor skal alt være så effektivt? — tomt kontor foran en industrirobot'},
+      {n:'III', title:'Exit', cover:'anders-noget.jpg',       alt:'Forside: Hvorfor gør de ikke bare noget? — tomt mødebord med en lærredsstol for bordenden'}
+    ]}
 ];
 /* ═══════════════════════ slut på data ═══════════════════════ */
 
