@@ -1,520 +1,366 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jon Bach — Decision Intelligence · Procurement Systems</title>
-<link rel="canonical" href="https://jonbach.dk/corporate/">
-<meta name="description" content="Jon Bach — decision intelligence for indirect procurement. TCO, compliance and decision architecture.">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet">
+<title>Jon Bach — SYSTEM NOIR</title>
+<meta name="description" content="Jon Bach · SYSTEM NOIR. Forbrydelsen er symptomet. Systemet er historien.">
+<link rel="canonical" href="https://jonbach.dk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jon Bach — SYSTEM NOIR">
+<meta property="og:description" content="Forbrydelsen er symptomet. Systemet er historien.">
+<meta property="og:url" content="https://jonbach.dk/">
+<meta property="og:image" content="https://jonbach.dk/assets/covers/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-:root {
-  --bg:      #111110;
-  --bg2:     #1a1917;
-  --bg3:     #222220;
-  --ink:     #f0ece4;
-  --muted:   #888880;
-  --rule:    #2e2e2b;
-  --accent:  #d4541a;
-  --warm:    #e8a060;
-  --sans:    'Syne', sans-serif;
-  --mono:    'DM Mono', monospace;
-  --serif:   'Fraunces', serif;
+:root{
+  --bg:#0a0a0b;
+  --bg2:#111113;
+  --ivory:#efe6d2;
+  --muted:#8e8b84;
+  --rule:#242428;
+  --red:#b3202e;
+  --red-hi:#d03a48;
+  --gut:clamp(1.25rem,4vw,3rem);
+  --head:60px;
+  --serif:'Cormorant Garamond','Times New Roman',serif;
+  --grot:'Bebas Neue','Arial Narrow',Impact,sans-serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
 }
 
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--ink); font-family: var(--sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+html{scroll-behavior:smooth;scroll-padding-top:var(--head);overflow-x:hidden}
+body{background:var(--bg);color:var(--ivory);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gut)}
+.caps{font-family:var(--sans);font-weight:400;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase}
 
-/* ── NAV ── */
-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 300; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 1.5rem; background: var(--bg); border-bottom: 1px solid var(--rule); }
-.nav-logo { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.nav-logo strong { color: var(--ink); font-weight: 400; }
-.nav-links { display: flex; gap: 2rem; list-style: none; }
-.nav-links a { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
-.nav-links a:hover { color: var(--ink); }
+/* ── HEADER ── */
+.top{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:300;background:var(--bg);border-bottom:1px solid var(--rule)}
+.top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.mark{font-family:var(--serif);font-weight:500;font-size:1.05rem;letter-spacing:.42em;text-decoration:none;text-transform:uppercase;padding-left:.1em}
+.nav{display:flex;gap:2.2rem;list-style:none}
+.nav a{color:var(--muted);text-decoration:none;transition:color .2s}
+.nav a:hover{color:var(--ivory)}
+.burger{display:none;width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:1.5px;background:var(--ivory);transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .2s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
+.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 
-.burger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; cursor: pointer; background: none; border: none; padding: 6px; z-index: 400; position: relative; }
-.burger span { display: block; height: 1.5px; background: var(--ink); transition: transform .35s cubic-bezier(.4,0,.2,1), opacity .25s; transform-origin: center; }
-.burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-.burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-.nav-drawer { position: fixed; inset: 0; z-index: 250; background: var(--bg); display: flex; flex-direction: column; padding: 80px 2rem 3rem; transform: translateX(100%); transition: transform .4s cubic-bezier(.4,0,.2,1); pointer-events: none; }
-.nav-drawer.open { transform: translateX(0); pointer-events: all; }
-.nav-drawer a { font-family: var(--serif); font-size: clamp(2rem, 9vw, 3.2rem); font-weight: 300; font-style: italic; color: var(--ink); text-decoration: none; padding: 1rem 0; border-bottom: 1px solid var(--rule); transition: color .2s, padding-left .2s; line-height: 1.1; }
-.nav-drawer a:hover { color: var(--warm); padding-left: .5rem; }
-.drawer-meta { margin-top: auto; font-family: var(--mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); line-height: 1.8; }
+/* fullscreen drawer: solid background, sits under the header */
+.drawer{position:fixed;inset:0;z-index:250;background:var(--bg);display:flex;flex-direction:column;padding:calc(var(--head) + 2rem) var(--gut) 2.5rem;transform:translateX(100%);visibility:hidden;transition:transform .4s cubic-bezier(.4,0,.2,1),visibility 0s .4s}
+.drawer.open{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.4,0,.2,1),visibility 0s}
+.drawer a{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2.2rem,10vw,3.4rem);line-height:1.1;text-decoration:none;padding:1rem 0;border-bottom:1px solid var(--rule)}
+.drawer a:hover{color:var(--red-hi)}
+.drawer .d-meta{margin-top:auto;color:var(--muted)}
 
 /* ── HERO ── */
-#hero { min-height: 100svh; padding: 80px 1.5rem 4rem; display: flex; flex-direction: column; justify-content: flex-end; border-bottom: 1px solid var(--rule); position: relative; overflow: hidden; }
-.hero-watermark { position: absolute; bottom: -2rem; right: -1rem; font-family: var(--serif); font-size: clamp(5rem, 22vw, 18rem); font-weight: 300; font-style: italic; color: transparent; -webkit-text-stroke: 1px var(--rule); white-space: nowrap; pointer-events: none; user-select: none; line-height: 1; }
+.hero{min-height:100svh;padding-top:var(--head);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hero-copy{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(2.5rem,7vh,5rem) 2rem}
+.kicker{display:flex;align-items:center;gap:1rem;color:var(--red-hi);margin-bottom:1.6rem}
+.kicker::before{content:'';width:2.6rem;height:1px;background:var(--red)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,7.4vw,6rem);line-height:1.02;letter-spacing:-.005em;max-width:15ch}
+.hero h1 em{display:block;font-style:italic;font-weight:400;color:var(--ivory)}
+.hero h1 span{color:rgba(239,230,210,.88)}
+.dna{margin-top:1.8rem;color:var(--muted)}
+.dna i{font-style:normal;color:var(--red);padding-inline:.5em}
+.by{margin-top:2.2rem;font-family:var(--serif);font-weight:500;letter-spacing:.5em;font-size:.95rem;text-transform:uppercase}
 
-.hero-label { font-family: var(--mono); font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.4rem; opacity: 0; animation: fadeUp .5s .1s forwards; }
-.hero-headline { font-family: var(--serif); font-size: clamp(2.4rem, 7.5vw, 5.2rem); font-weight: 300; line-height: 1.06; opacity: 0; animation: fadeUp .6s .25s forwards; }
-.hero-headline em { font-style: italic; color: var(--warm); }
-.hero-sub { margin-top: 1.8rem; font-family: var(--mono); font-size: clamp(.74rem, 2.2vw, .84rem); line-height: 1.9; color: var(--muted); max-width: 54ch; opacity: 0; animation: fadeUp .6s .4s forwards; }
-.hero-sub strong { color: var(--ink); font-weight: 400; }
-.hero-actions { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 1rem; opacity: 0; animation: fadeUp .6s .55s forwards; }
-.btn { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; padding: .75rem 1.5rem; text-decoration: none; border: 1px solid var(--rule); color: var(--ink); transition: border-color .2s, color .2s, background .2s; display: inline-flex; align-items: center; gap: .5rem; }
-.btn:hover { border-color: var(--accent); color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.primary:hover { background: transparent; color: var(--accent); }
+.rail{position:relative;height:clamp(220px,38vh,420px);margin-top:auto;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
+.rail::after{content:'';position:absolute;inset:0 0 auto 0;height:45%;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+.track{display:flex;gap:14px;height:100%;width:max-content;animation:drift 110s linear infinite}
+.rail:hover .track{animation-play-state:paused}
+.track img{height:100%;width:auto;aspect-ratio:2/3;object-fit:cover}
+@keyframes drift{to{transform:translateX(calc(-50% - 7px))}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.rail{overflow-x:auto}}
 
-/* ── SECTION BASE ── */
-.section-wrap { padding: 4.5rem 1.5rem; border-bottom: 1px solid var(--rule); }
-.section-label { font-family: var(--mono); font-size: .63rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 2.5rem; display: flex; align-items: center; gap: 1rem; }
-.section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+/* ── SERIES ── */
+.section-head{padding-block:clamp(4rem,9vw,7rem) 2.2rem;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.6rem}
+.section-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4.6vw,3.4rem);line-height:1.05}
+.section-head h2 em{font-style:italic;font-weight:400;color:var(--muted)}
+.filter{display:flex;border:1px solid var(--rule)}
+.filter button{background:none;border:0;border-right:1px solid var(--rule);color:var(--muted);padding:.8rem 1.1rem;cursor:pointer;font:inherit;transition:color .2s,background .2s}
+.filter button:last-child{border-right:0}
+.filter button:hover{color:var(--ivory)}
+.filter button[aria-pressed="true"]{color:var(--ivory);background:var(--bg2);box-shadow:inset 0 -2px 0 var(--red)}
+.filter b{font-weight:400;color:var(--red-hi);margin-left:.5em}
 
-/* ── THREE ENGINES ── */
-#engines { padding: 5rem 1.5rem; border-bottom: 1px solid var(--rule); background: var(--bg2); }
+.series{display:grid;grid-template-columns:minmax(210px,290px) 1fr;gap:clamp(1.6rem,4vw,4.5rem);padding-block:3.2rem;border-top:1px solid var(--rule)}
+.series[hidden]{display:none}
+.series>*{min-width:0}
+.s-tags{display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:var(--red-hi);margin-bottom:1rem}
+.s-name{font-weight:500;line-height:.98;color:var(--ivory);overflow-wrap:anywhere}
+.s-name.grot{font-family:var(--grot);font-weight:400;font-size:clamp(2.7rem,5.2vw,4rem);letter-spacing:.035em}
+.s-name.serif{font-family:var(--serif);font-size:clamp(1.7rem,6.5vw,2.4rem);letter-spacing:.02em;text-transform:uppercase}
+.s-sub{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--muted);margin-top:.7rem}
+.s-blurb{margin-top:1.3rem;font-size:.86rem;line-height:1.7;color:var(--muted);max-width:30ch}
+.s-status{margin-top:1.5rem;color:var(--muted);display:flex;align-items:center;gap:.7rem}
+.s-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red)}
 
-.engines-intro { font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 300; font-style: italic; line-height: 1.3; max-width: 64ch; margin-bottom: 3rem; }
-.engines-intro strong { font-style: normal; color: var(--warm); font-weight: 400; }
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:clamp(.9rem,2vw,1.4rem);align-content:start}
+.book{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.cover{display:block;width:100%;aspect-ratio:2/3;overflow:hidden;background:var(--bg2);border:0;padding:0;position:relative;color:inherit;box-shadow:0 22px 40px -26px #000}
+button.cover{cursor:zoom-in}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+button.cover:hover img{transform:scale(1.035)}
+button.cover::after{content:'';position:absolute;inset:auto 0 0 0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+button.cover:hover::after,button.cover:focus-visible::after{transform:scaleX(1)}
+.cap{display:flex;gap:.7rem;align-items:baseline;color:var(--muted);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.cap .n{color:var(--red-hi);min-width:1.4em}
+.cap .t{color:var(--ivory);opacity:.85;line-height:1.5}
 
-.engines-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-bottom: 2.5rem; }
-@media (max-width: 700px) { .engines-grid { grid-template-columns: 1fr; } }
-
-.engine-card { background: var(--bg); padding: 2rem 1.5rem; display: flex; flex-direction: column; gap: .8rem; position: relative; transition: background .2s; }
-.engine-card:hover { background: var(--bg3); }
-.engine-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
-.engine-card:hover::before { transform: scaleX(1); }
-.engine-layer { font-family: var(--mono); font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
-.engine-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 300; line-height: 1.2; }
-.engine-tco { font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--warm); }
-.engine-desc { font-family: var(--mono); font-size: .72rem; line-height: 1.68; color: var(--muted); flex: 1; }
-.engine-proof { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: .68rem; line-height: 1.5; color: var(--ink); }
-.engine-proof::before { content: '→ '; color: var(--accent); }
-
-/* ── WHAT I CHANGE ── */
-.quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
-.quote-card { background: var(--bg2); padding: 1.8rem; display: flex; flex-direction: column; gap: 1.2rem; transition: background .2s; }
-.quote-card:hover { background: var(--bg3); }
-.qc-tag { font-family: var(--mono); font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: var(--warm); }
-.quote-before { font-family: var(--mono); font-size: .72rem; line-height: 1.6; color: var(--muted); padding-bottom: 1.2rem; border-bottom: 1px solid var(--rule); position: relative; padding-left: 1rem; }
-.quote-before::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--rule); }
-.quote-after { font-family: var(--mono); font-size: .78rem; line-height: 1.65; color: var(--ink); position: relative; padding-left: 1rem; }
-.quote-after::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent); }
-.quote-after strong { color: var(--warm); font-weight: 400; }
-
-/* ── DI TABLE ── */
-.di-table-wrap { overflow-x: auto; }
-.di-table { width: 100%; border-collapse: collapse; border: 1px solid var(--rule); min-width: 500px; }
-.di-table th { font-family: var(--mono); font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; padding: 1rem 1.4rem; text-align: left; border-bottom: 1px solid var(--rule); }
-.di-table th.col-old { color: var(--muted); background: var(--bg3); border-right: 1px solid var(--rule); width: 50%; }
-.di-table th.col-new { color: var(--accent); }
-.di-table td { font-family: var(--mono); font-size: .76rem; line-height: 1.6; padding: 1rem 1.4rem; vertical-align: top; border-bottom: 1px solid var(--rule); }
-.di-table td.col-old { color: var(--muted); background: var(--bg3); border-right: 1px solid var(--rule); }
-.di-table td.col-new { color: var(--ink); }
-.di-table td.col-new strong { color: var(--warm); font-weight: 400; }
-.di-table tr:last-child td { border-bottom: none; }
-
-/* ── PROOF ── */
-.proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
-.proof-card { background: var(--bg); padding: 2rem 1.5rem; position: relative; overflow: hidden; transition: background .2s; }
-.proof-card:hover { background: var(--bg2); }
-.proof-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
-.proof-card:hover::after { transform: scaleX(1); }
-.proof-tag { font-family: var(--mono); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
-.proof-layer { font-family: var(--mono); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: var(--warm); margin-bottom: .9rem; }
-.proof-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; line-height: 1.2; margin-bottom: .8rem; }
-.proof-body { font-family: var(--mono); font-size: .74rem; line-height: 1.7; color: var(--muted); }
-.proof-outcome { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: .7rem; line-height: 1.55; color: var(--warm); }
-.proof-outcome::before { content: '→ '; }
-
-/* ── DIRECTION ── */
-#direction { padding: 5rem 1.5rem; border-bottom: 1px solid var(--rule); background: var(--bg2); }
-
-.direction-intro { font-family: var(--serif); font-size: clamp(1.4rem, 3.8vw, 2.2rem); font-weight: 300; font-style: italic; line-height: 1.35; max-width: 60ch; margin-bottom: 1.5rem; }
-.direction-body { font-family: var(--mono); font-size: .8rem; line-height: 1.85; color: var(--muted); max-width: 64ch; margin-bottom: 3rem; }
-.direction-body strong { color: var(--ink); font-weight: 400; }
-
-.direction-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
-.direction-card { background: var(--bg); padding: 1.8rem 1.5rem; transition: background .2s; }
-.direction-card:hover { background: var(--bg3); }
-.direction-label { font-family: var(--mono); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .8rem; }
-.direction-q { font-family: var(--serif); font-size: .95rem; font-weight: 300; font-style: italic; line-height: 1.4; color: var(--ink); margin-bottom: .5rem; }
-.direction-desc { font-family: var(--mono); font-size: .67rem; line-height: 1.6; color: var(--muted); }
-
-/* ── CAPABILITIES ── */
-.cap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
-.cap-cell { background: var(--bg2); padding: 1.8rem 1.5rem; transition: background .2s; }
-.cap-cell:hover { background: var(--bg3); }
-.cap-num { font-family: var(--mono); font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-.cap-name { font-family: var(--sans); font-size: .95rem; font-weight: 700; color: var(--ink); margin-bottom: .6rem; }
-.cap-desc { font-family: var(--mono); font-size: .7rem; line-height: 1.65; color: var(--muted); }
-
-/* ── STACK ── */
-#stack { background: var(--bg2); }
-.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-.chip { font-family: var(--mono); font-size: .67rem; letter-spacing: .07em; padding: .42rem .9rem; border: 1px solid var(--rule); color: var(--muted); background: var(--bg); transition: border-color .2s, color .2s; cursor: default; }
-.chip:hover { border-color: var(--accent); color: var(--ink); }
-
-/* ── CONTACT ── */
-#contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
-.contact-headline { font-family: var(--serif); font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 300; line-height: 1.2; }
-.contact-headline em { font-style: italic; color: var(--warm); }
-.contact-body { font-family: var(--mono); font-size: .75rem; line-height: 1.8; color: var(--muted); margin-top: 1.2rem; max-width: 44ch; }
-.contact-links { display: flex; flex-direction: column; }
-.contact-link { display: flex; align-items: baseline; gap: 1rem; font-family: var(--mono); font-size: .78rem; color: var(--ink); text-decoration: none; padding: 1.2rem 0; border-bottom: 1px solid var(--rule); transition: color .2s; }
-.contact-link:first-child { border-top: 1px solid var(--rule); }
-.contact-link:hover { color: var(--warm); }
-.cl-label { font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); width: 5rem; flex-shrink: 0; }
-.cl-arrow { margin-left: auto; color: var(--rule); transition: color .2s; }
-.contact-link:hover .cl-arrow { color: var(--accent); }
+/* typographic card: mirrors the cover template (title top, series+bind under, author bottom) — no invented artwork */
+.cover.ph{container-type:inline-size;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12cqw 8cqw 9cqw;background:linear-gradient(180deg,#151517,#0c0c0d);border:1px solid var(--rule);box-shadow:none;cursor:default}
+.cover.ph::before{content:'';position:absolute;inset:0 0 auto 0;height:2px;background:var(--red);opacity:.8}
+.ph-title{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.04em;font-size:8cqw;line-height:1.15;overflow-wrap:anywhere}
+.ph-series{margin-top:4cqw;font-size:3.6cqw;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+.ph-soon{margin:auto 0;font-family:var(--serif);font-style:italic;font-size:6.4cqw;color:#5d5b56}
+.ph-by{font-family:var(--serif);font-weight:500;font-size:5.6cqw;letter-spacing:.5em;padding-left:.5em;text-transform:uppercase}
 
 /* ── FOOTER ── */
-footer { padding: 1.5rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-.footer-logo { font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.footer-note { font-family: var(--mono); font-size: .58rem; color: var(--rule); }
+footer{margin-top:3rem;border-top:1px solid var(--rule);padding-block:3.5rem 3rem}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-items:end}
+.f-name{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:.42em;text-transform:uppercase}
+.f-brand{margin-top:.8rem;color:var(--red-hi)}
+.f-links{display:flex;flex-direction:column;gap:.9rem;align-items:flex-end}
+.f-links a{text-decoration:none;color:var(--ivory);border-bottom:1px solid var(--rule);padding-bottom:.35rem;transition:border-color .2s,color .2s}
+.f-links a:hover{border-color:var(--red);color:var(--red-hi)}
+.f-note{grid-column:1/-1;color:#5d5b56;font-size:.74rem;line-height:1.7;font-weight:300;max-width:60ch}
 
-/* ── REVEAL ── */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s, transform .55s; }
-.reveal.visible { opacity: 1; transform: none; }
+/* ── LIGHTBOX ── */
+.lb{position:fixed;inset:0;z-index:400;background:rgba(6,6,7,.97);display:none;flex-direction:column;align-items:center;justify-content:center;padding:4.5rem 1rem 1.5rem}
+.lb.open{display:flex}
+.lb img{max-width:min(92vw,720px);max-height:76vh;width:auto;height:auto;object-fit:contain;box-shadow:0 30px 80px -30px #000}
+.lb-cap{margin-top:1.2rem;text-align:center;color:var(--muted)}
+.lb-cap b{color:var(--ivory);font-weight:400}
+.lb button{position:absolute;background:none;border:0;color:var(--ivory);cursor:pointer;font:inherit;width:48px;height:48px;font-size:1.6rem;line-height:1}
+.lb .x{top:.8rem;right:.8rem}
+.lb .p,.lb .nx{top:50%;transform:translateY(-50%)}
+.lb .p{left:.4rem}.lb .nx{right:.4rem}
+.lb button:hover{color:var(--red-hi)}
+.lb button[hidden]{display:none}
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: none; }
+/* ── MOBILE ── */
+@media (max-width:820px){
+  .nav{display:none}
+  .burger{display:block}
+  .series{grid-template-columns:1fr;gap:1.6rem;padding-block:2.6rem}
+  .s-blurb{max-width:46ch}
+  .shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.9rem;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none;padding-bottom:.4rem}
+  .shelf::-webkit-scrollbar{display:none}
+  .book{flex:0 0 min(58vw,230px);scroll-snap-align:start}
+  .filter{width:100%}
+  .filter button{flex:1;padding-inline:.4rem}
+  footer .wrap{grid-template-columns:1fr}
+  .f-links{align-items:flex-start}
+  .lb .p,.lb .nx{top:auto;bottom:.8rem;transform:none}
 }
-
-@media (min-width: 768px) {
-  nav { padding: 0 3rem; }
-  .section-wrap { padding: 5rem 3rem; }
-  #engines, #direction { padding: 5rem 3rem; }
-  #hero { padding: 100px 3rem 5rem; }
-}
-@media (max-width: 767px) {
-  .nav-links { display: none; }
-  .burger { display: flex; }
-  #contact-inner { grid-template-columns: 1fr; }
-}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo"><strong>Jon Bach</strong> · NorthLogicLab</div>
-  <ul class="nav-links">
-    <li><a href="#engines">What I Build</a></li>
-    <li><a href="#transforms">What I Change</a></li>
-    <li><a href="#proof">Proof of Work</a></li>
-    <li><a href="#direction">Direction</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button class="burger" id="burger" aria-label="Open menu">
-    <span></span><span></span><span></span>
-  </button>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Jon Bach</a>
+    <ul class="nav caps">
+      <li><a href="#serier">Serierne</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="/corporate/">Corporate</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Åbn menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="Menu">
+  <a href="#serier">Serierne</a>
+  <a href="#kontakt">Kontakt</a>
+  <a href="/corporate/">Corporate</a>
+  <div class="d-meta caps">Jon Bach · SYSTEM NOIR</div>
 </nav>
 
-<div class="nav-drawer" id="drawer" aria-hidden="true">
-  <a href="#engines">What I Build</a>
-  <a href="#transforms">What I Change</a>
-  <a href="#proof">Proof of Work</a>
-  <a href="#direction">Direction</a>
-  <a href="#contact">Contact</a>
-  <div class="drawer-meta">Jon Bach · NorthLogicLab<br>Decision Intelligence · Procurement Systems</div>
-</div>
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-copy">
+      <div class="kicker caps">System Noir</div>
+      <h1><span>Forbrydelsen er symptomet.</span><em>Systemet er historien.</em></h1>
+      <p class="dna caps">Præcis<i>·</i>Uundgåelig<i>·</i>Nådesløs</p>
+      <p class="by">Jon Bach</p>
+    </div>
+    <div class="rail" aria-hidden="true"><div class="track" id="track"></div></div>
+  </section>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-watermark">TCO</div>
-  <p class="hero-label">Decision Intelligence · Indirect Procurement · TCO</p>
-  <h1 class="hero-headline">
-    The cheapest purchase<br>
-    is rarely<br>
-    <em>the cheapest decision.</em>
-  </h1>
-  <p class="hero-sub">
-    I build systems that make complex procurement decisions
-    <strong>traceable, defensible and TCO-aware</strong> —
-    connecting price, compliance, supplier risk and operational reality
-    into the decision that actually gets made.
-  </p>
-  <div class="hero-actions">
-    <a href="#contact" class="btn primary">Get in touch</a>
-    <a href="#engines" class="btn">See what I build</a>
-  </div>
-</section>
+  <section id="serier">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Samme forfatter.<br><em>Forskellige universer.</em></h2>
+        <div class="filter caps" id="filter" role="group" aria-label="Vis"></div>
+      </div>
+      <div id="series"></div>
+      <noscript><p class="caps" style="color:var(--muted);padding:2rem 0">Serierne kræver JavaScript. Familien Kjær · Menneskearkitekten · De Ensomme · Oliver fra Lyngby · Anders</p></noscript>
+    </div>
+  </section>
+</main>
 
-<!-- THREE ENGINES -->
-<section id="engines">
-  <div class="section-label reveal">What I Build</div>
-
-  <p class="engines-intro reveal">
-    Three layers. One principle:<br>
-    <strong>make the hidden cost visible before the decision locks in.</strong>
-  </p>
-
-  <div class="engines-grid reveal">
-    <div class="engine-card">
-      <div class="engine-layer">Strategic · Decision Engine</div>
-      <div class="engine-title">Procurement &<br>Tender Logic</div>
-      <div class="engine-tco">TCO · Regulatory · Evidence Trail</div>
-      <div class="engine-desc">Structures supplier evaluation so the reasoning is visible, weighted and defensible. PPWR/EPR exposure as explicit decision input. Unit price is one factor — not the verdict.</div>
-      <div class="engine-proof">PTDE — unit price is one input. Documented TCO and decision logic is the output.</div>
-    </div>
-    <div class="engine-card">
-      <div class="engine-layer">Tactical · Compliance Engine</div>
-      <div class="engine-title">E-procurement &<br>Maverick Spend</div>
-      <div class="engine-tco">Rammeaftaler · Group Costs · Visibility</div>
-      <div class="engine-desc">Makes TCO and compliance visible at the point of decision. Maverick spend addressed by surfacing hidden cost — not by adding control layers on top of broken architecture.</div>
-      <div class="engine-proof">Indirect procurement — the right choice made the easy choice.</div>
-    </div>
-    <div class="engine-card">
-      <div class="engine-layer">Operational · Execution Engine</div>
-      <div class="engine-title">VMI &<br>Industrial Automation</div>
-      <div class="engine-tco">Hidden Costs · Forsyningskæde · Scale</div>
-      <div class="engine-desc">Eliminates hidden operational costs by making them measurable first. Inventory binding, manual flows and production stops turned from accepted overhead into solvable system problems.</div>
-      <div class="engine-proof">Live at Lemvigh-Müller and Sanistål/Ahlsell. Customers wrote it into tenders afterwards.</div>
-    </div>
-  </div>
-
-  <!-- DI table -->
-  <div class="di-table-wrap reveal">
-    <table class="di-table">
-      <thead>
-        <tr>
-          <th class="col-old">Traditional procurement analytics</th>
-          <th class="col-new">Decision intelligence</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="col-old">Shows what happened</td>
-          <td class="col-new"><strong>Supports what to do next</strong></td>
-        </tr>
-        <tr>
-          <td class="col-old">Measures spend</td>
-          <td class="col-new"><strong>Explains decision economics</strong></td>
-        </tr>
-        <tr>
-          <td class="col-old">Finds deviations</td>
-          <td class="col-new"><strong>Explains why deviations occur</strong></td>
-        </tr>
-        <tr>
-          <td class="col-old">Reports compliance</td>
-          <td class="col-new"><strong>Assesses risk and consequence</strong></td>
-        </tr>
-        <tr>
-          <td class="col-old">Dashboard after the fact</td>
-          <td class="col-new"><strong>Decision support before the choice</strong></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- WHAT I CHANGE -->
-<section class="section-wrap" id="transforms">
-  <div class="section-label reveal">What I Change</div>
-  <div class="quote-grid reveal">
-    <div class="quote-card">
-      <div class="qc-tag">Maverick Spend · Decision Architecture</div>
-      <div class="quote-before">Buyer finds cheaper supplier outside the framework. System shows no consequence. Organisation loses group discounts, traceability and negotiating position.</div>
-      <div class="quote-after">TCO visible at the point of decision. <strong>The right choice becomes the easy choice — not a compliance requirement.</strong></div>
-    </div>
-    <div class="quote-card">
-      <div class="qc-tag">TCO · Tender Evaluation</div>
-      <div class="quote-before">Spreadsheet-based tender scoring. Manual weighting. Nobody can explain the decision a year later — or reconstruct which alternatives existed.</div>
-      <div class="quote-after">Structured scoring with full evidence trail. <strong>The decision is traceable, weighted and can explain itself.</strong></div>
-    </div>
-    <div class="quote-card">
-      <div class="qc-tag">TCO · Operational Costs</div>
-      <div class="quote-before">Inventory binding, production stops and manual ordering flows treated as unavoidable overhead. Nobody has put a number on it.</div>
-      <div class="quote-after">VMI that surfaces and eliminates hidden operational cost. <strong>Automatic replenishment — fewer stops, measurable saving.</strong></div>
-    </div>
-    <div class="quote-card">
-      <div class="qc-tag">TCO · Regulatory Risk</div>
-      <div class="quote-before">PPWR and EPR treated as legal overhead. Compliance is something that happens after the sourcing decision — not part of it.</div>
-      <div class="quote-after">Regulation as explicit decision variable. <strong>Material choice, supplier choice and risk assessment connected in one system.</strong></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROOF OF WORK -->
-<section class="section-wrap" id="proof">
-  <div class="section-label reveal">Proof of Work</div>
-  <div class="proof-grid">
-    <div class="proof-card reveal">
-      <div class="proof-tag">Active Build · Blazor</div>
-      <div class="proof-layer">Strategic · Decision Intelligence</div>
-      <div class="proof-title">Packaging Tender<br>Decision Engine</div>
-      <div class="proof-body">Replaces spreadsheet-based tender evaluation with structured line-level scoring across commercial, technical and regulatory dimensions. PPWR/EPR exposure is an explicit input. Full evidence trail included.</div>
-      <div class="proof-outcome">Unit price is one input. Documented TCO and decision logic is the output.</div>
-    </div>
-    <div class="proof-card reveal">
-      <div class="proof-tag">Daily Work · E-procurement</div>
-      <div class="proof-layer">Tactical · Maverick Spend</div>
-      <div class="proof-title">Indirect Procurement &<br>Framework Compliance</div>
-      <div class="proof-body">E-procurement flows that surface TCO, group costs and compliance at the moment of decision. Maverick spend addressed by making the hidden visible — not by control, but by better decision architecture.</div>
-      <div class="proof-outcome">The right choice made the easy choice.</div>
-    </div>
-    <div class="proof-card reveal">
-      <div class="proof-tag">Live in Production · DK</div>
-      <div class="proof-layer">Operational · Hidden Cost Elimination</div>
-      <div class="proof-title">VMI / Industrial<br>Automation</div>
-      <div class="proof-body">Four technologies deployed at Lemvigh-Müller and Sanistål/Ahlsell. Inventory binding, manual ordering flows and production stops made measurable — then systematically eliminated.</div>
-      <div class="proof-outcome">Customers wrote it into their tenders afterwards. The proof is that it held in production.</div>
-    </div>
-  </div>
-</section>
-
-<!-- DIRECTION — forward note, not self-promotion -->
-<section id="direction">
-  <div class="section-label reveal">Where This Is Going</div>
-
-  <p class="direction-intro reveal">
-    The next step is not building more systems.<br>
-    It is building organisations that can build their own.
-  </p>
-
-  <p class="direction-body reveal">
-    The risk in being the person who understands procurement, compliance and IT at once is becoming the bottleneck.
-    The more useful long-term position is <strong>teaching people to think systemically, question assumptions and build solutions</strong> —
-    so the capability stays when the project ends.
-    <br><br>
-    This is the direction the work is moving: from solving problems, to building systems that solve them, to building organisations that can do both.
-  </p>
-
-  <div class="direction-grid reveal">
-    <div class="direction-card">
-      <div class="direction-label">The question I start with</div>
-      <div class="direction-q">"What is the actual problem — not the symptom?"</div>
-      <div class="direction-desc">Maverick spend, poor supplier selection, hidden TCO — these are symptoms. The work starts by finding the decision architecture failure underneath.</div>
-    </div>
-    <div class="direction-card">
-      <div class="direction-label">The question I build towards</div>
-      <div class="direction-q">"If we solve this once, how do we solve it at scale?"</div>
-      <div class="direction-desc">A system that runs. A playbook that travels. A team that no longer needs the specialist in the room to make a defensible decision.</div>
-    </div>
-    <div class="direction-card">
-      <div class="direction-label">The question that guides the work</div>
-      <div class="direction-q">"How do we learn from the result?"</div>
-      <div class="direction-desc">Every decision made well is an input to the next one. The goal is not a better answer — it is a better capacity for answering.</div>
-    </div>
-  </div>
-</section>
-
-<!-- CAPABILITIES -->
-<section class="section-wrap" id="capabilities">
-  <div class="section-label reveal">What I Do</div>
-  <div class="cap-grid">
-    <div class="cap-cell reveal">
-      <div class="cap-num">01</div>
-      <div class="cap-name">Decision Intelligence</div>
-      <div class="cap-desc">Frameworks and systems that make procurement decisions visible, traceable and defensible. Decision support before the choice — not dashboards afterwards.</div>
-    </div>
-    <div class="cap-cell reveal">
-      <div class="cap-num">02</div>
-      <div class="cap-name">Maverick Spend & E-procurement</div>
-      <div class="cap-desc">TCO and compliance visible where decisions are made. The right choice made the easy choice — through better architecture, not more control.</div>
-    </div>
-    <div class="cap-cell reveal">
-      <div class="cap-num">03</div>
-      <div class="cap-name">Regulatory Cost Intelligence</div>
-      <div class="cap-desc">PPWR, EPR and DPP (EU) as explicit variables in sourcing decisions. From August 2026 this is operational reality — not future planning.</div>
-    </div>
-    <div class="cap-cell reveal">
-      <div class="cap-num">04</div>
-      <div class="cap-name">Operational TCO & VMI</div>
-      <div class="cap-desc">Hidden operational costs made measurable and eliminated. Automation that removes the overhead nobody had quantified.</div>
-    </div>
-  </div>
-</section>
-
-<!-- STACK -->
-<section class="section-wrap" id="stack">
-  <div class="section-label reveal">Domain & Tech</div>
-  <div class="chips reveal">
-    <span class="chip">Decision Intelligence</span>
-    <span class="chip">Maverick Spend</span>
-    <span class="chip">Indirect Procurement</span>
-    <span class="chip">Total Cost of Ownership</span>
-    <span class="chip">E-procurement</span>
-    <span class="chip">Framework Compliance</span>
-    <span class="chip">PPWR / EPR (EU)</span>
-    <span class="chip">Digital Product Passport</span>
-    <span class="chip">Procurement Tender Logic</span>
-    <span class="chip">Cost Intelligence</span>
-    <span class="chip">Supplier Risk Scoring</span>
-    <span class="chip">VMI / Industrial Automation</span>
-    <span class="chip">SAP Integration</span>
-    <span class="chip">EDI / REST API</span>
-    <span class="chip">AI Validation Layers</span>
-    <span class="chip">Regulatory Auditability</span>
-    <span class="chip">Blazor / C#</span>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="section-wrap" id="contact">
-  <div id="contact-inner">
+<footer id="kontakt">
+  <div class="wrap">
     <div>
-      <h2 class="contact-headline reveal">
-        Is your organisation<br>
-        built to learn —<br>
-        <em>or built to repeat?</em>
-      </h2>
-      <p class="contact-body reveal">
-        I work where procurement, compliance and IT meet — and where the missing piece is not more data, but better decision architecture.
-      </p>
+      <div class="f-name">Jon Bach</div>
+      <div class="f-brand caps">System Noir</div>
     </div>
-    <div class="contact-links reveal">
-      <a href="mailto:jonbach2012@gmail.com" class="contact-link">
-        <span class="cl-label">Email</span>
-        jonbach2012@gmail.com
-        <span class="cl-arrow">→</span>
-      </a>
-      <a href="https://www.linkedin.com/in/jonbach2012/" target="_blank" rel="noopener" class="contact-link">
-        <span class="cl-label">LinkedIn</span>
-        linkedin.com/in/jonbach2012
-        <span class="cl-arrow">→</span>
-      </a>
-      <a href="https://theenginesbehind.com/" target="_blank" rel="noopener" class="contact-link">
-        <span class="cl-label">Thinking</span>
-        theenginesbehind.com
-        <span class="cl-arrow">→</span>
-      </a>
-      <a href="https://github.com/NorthLogicLab" target="_blank" rel="noopener" class="contact-link">
-        <span class="cl-label">Projects</span>
-        github.com/NorthLogicLab
-        <span class="cl-arrow">→</span>
-      </a>
+    <div class="f-links caps">
+      <a href="mailto:jonbach2012@gmail.com">jonbach2012@gmail.com</a>
+      <a href="/corporate/">Corporate — procurement, compliance &amp; IT →</a>
     </div>
+    <p class="f-note">Forsidemotiverne er koncepter og kan ændres inden udgivelse.</p>
   </div>
-</section>
-
-<footer>
-  <div class="footer-logo">Jon Bach · NorthLogicLab · Teaching people to think systemically, question assumptions and build solutions</div>
-  <div class="footer-note"><a href="/" style="color:inherit;text-decoration:none;border-bottom:1px solid currentColor">Fiction · SYSTEM NOIR →</a></div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Forside i stort format">
+  <button class="x" id="lbx" aria-label="Luk">×</button>
+  <button class="p" id="lbp" aria-label="Forrige">‹</button>
+  <img id="lbimg" alt="">
+  <div class="lb-cap caps" id="lbcap"></div>
+  <button class="nx" id="lbn" aria-label="Næste">›</button>
+</div>
+
 <script>
-const burger = document.getElementById('burger');
-const drawer = document.getElementById('drawer');
-burger.addEventListener('click', () => {
-  const open = burger.classList.toggle('open');
-  drawer.classList.toggle('open', open);
-  drawer.setAttribute('aria-hidden', String(!open));
-  document.body.style.overflow = open ? 'hidden' : '';
-});
-drawer.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    burger.classList.remove('open');
-    drawer.classList.remove('open');
-    drawer.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  });
+/* ════════════════════════════════════════════════════════════
+   DATA — her tilføjes serier og bøger. Intet andet skal røres.
+
+   Ny serie: kopiér et objekt i SERIES og ret det.
+     cat   : 'fiktion' | 'non-fiktion'     (styrer filteret)
+     genre : fx 'Krimi', 'Roman', 'Fortællende non-fiktion'
+     face  : 'grot' (smal grotesk, som Familien Kjær) | 'serif'
+     display: (valgfri) navn med blød orddeling \u00AD til lange navne
+     status: fri tekst, fx 'Forsidekoncepter' eller 'Under udvikling'
+   Ny bog: tilføj {n:'VI', title:'…', theme:'…'} til books.
+     cover : filnavn i assets/covers/ — udelades der, vises et
+             typografisk kort efter forsideskabelonen.
+     wip   : true viser 'Arbejdstitel' under kortet.
+   Nye forsider: læg JPEG (ca. 800 px bred, 2:3) i assets/covers/.
+   ════════════════════════════════════════════════════════════ */
+const SERIES = [
+  { id:'familien-kjaer', name:'Familien Kjær', cat:'fiktion', genre:'Krimi', face:'grot',
+    blurb:'Intim og psykologisk. Relationer og hverdagsmiljøer. Det skjulte i det almindelige.',
+    status:'Forsidekoncepter', range:'Bind I–IV',
+    books:[
+      {n:'I',  title:'Bundfaldet',  theme:'Usynlighed',   cover:'bundfaldet.jpg',  alt:'Mand og gul labrador på kanten af et gammelt grusgravslandskab ved solnedgang'},
+      {n:'II', title:'Vedbenden',   theme:'Afhængighed',  cover:'vedbenden.jpg',   alt:'Hvid villa overgroet af vedbend med afskallet puds'},
+      {n:'III',title:'Tarantellen', theme:'Indflydelse',  cover:'tarantellen.jpg', alt:'Tarantel i et glasterrarium bag et underskrevet gældsbrev'},
+      {n:'IV', title:'Høsten',      theme:'Moral · fællesskab', cover:'hosten.jpg', alt:'To mænd skåler i uklar æblemost foran en gammel æblepresse'}
+    ]},
+  { id:'menneskearkitekten', name:'Menneskearkitekten', display:'Menneske\u00ADarkitekten', cat:'fiktion', genre:'Krimi', face:'serif',
+    blurb:'Monumental og systemisk. Institutioner, magt og systemer. Mennesket underordnet systemet.',
+    status:'Forsidekoncepter', range:'Bind I–V',
+    books:[
+      {n:'I',  title:'Stutteriet',  theme:'Dressur',      cover:'stutteriet.jpg',   alt:'Mørk staldgang med redskaber og en fjern figur'},
+      {n:'II', title:'Kuren',       theme:'Behandling',   cover:'kuren.jpg',        alt:'Moderne institution i islandsk lavalandskab under nordlys'},
+      {n:'III',title:'Forædlingen', theme:'Formgivning',  cover:'foraedlingen.jpg', alt:'Kvindefigur klippet i en hæk foran en oplyst villa'},
+      {n:'IV', title:'Renselsen',   theme:'Legitimering', cover:'renselsen.jpg',    alt:'Tom talerstol under et banner foran en menneskemængde med lysende telefoner'},
+      {n:'V',  title:'Skabelsen',   theme:'Det unødvendige menneske', cover:'skabelsen.jpg', alt:'Svømmehal om natten med en grøn performance-skærm'}
+    ]},
+  { id:'de-ensomme', name:'De Ensomme', cat:'fiktion', genre:'Krimi', face:'serif',
+    blurb:'', status:'Under udvikling', range:'Bind I',
+    books:[ {n:'I', title:'Kyllingefangeren', wip:true} ]},
+  { id:'oliver', name:'Oliver fra Lyngby', sub:'Den Kognitive Gæld', cat:'fiktion', genre:'Romantrilogi', face:'serif',
+    blurb:'', status:'Under udvikling', range:'Bind I–III',
+    books:[ {n:'I', title:'Belønningen'}, {n:'II', title:'Tolerancen'}, {n:'III', title:'Kontrollen'} ]},
+  { id:'anders', name:'Anders', cat:'non-fiktion', genre:'Fortællende non-fiktion', face:'serif',
+    blurb:'', status:'Under udvikling', range:'Del I–III',
+    books:[ {n:'I', title:'Skrøbeligheden'}, {n:'II', title:'Sporet'}, {n:'III', title:'Exit'} ]}
+];
+/* ═══════════════════════ slut på data ═══════════════════════ */
+
+const COVERS = 'assets/covers/';
+const CATS = [['alle','Alle'],['fiktion','Fiktion'],['non-fiktion','Non-fiktion']];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* hero rail: every cover that exists, twice for a seamless loop */
+const allCovers = SERIES.flatMap(s => s.books.filter(b => b.cover));
+$('#track').innerHTML = [0,1].map(() => allCovers.map(b => `<img src="${COVERS+b.cover}" alt="" loading="eager" decoding="async">`).join('')).join('');
+
+/* series */
+function bookHTML(s, b, i){
+  const cap = `<figcaption class="cap"><span class="n">${esc(b.n)}</span><span class="t">${esc(b.theme || (b.wip ? 'Arbejdstitel' : ''))}</span></figcaption>`;
+  if (b.cover){
+    return `<figure class="book"><button class="cover" data-s="${s.id}" data-i="${i}" aria-label="Se forsiden til ${esc(b.title)} i stort format"><img src="${COVERS+b.cover}" alt="${esc(b.alt||b.title)}" loading="lazy" decoding="async"></button>${cap}</figure>`;
+  }
+  return `<figure class="book"><div class="cover ph" role="img" aria-label="${esc(b.title)} — forsidekoncept følger"><div class="ph-title">${esc(b.title)}</div><div class="ph-series">${esc(s.name)} · ${esc(b.n)}</div><div class="ph-soon">Forside følger</div><div class="ph-by">Jon Bach</div></div>${cap}</figure>`;
+}
+$('#series').innerHTML = SERIES.map(s => `
+  <article class="series reveal" data-cat="${s.cat}" id="${s.id}">
+    <header>
+      <div class="s-tags caps"><span>${s.cat === 'fiktion' ? 'Fiktion' : 'Non-fiktion'}</span><span>${esc(s.genre)}</span><span>${esc(s.range)}</span></div>
+      <h3 class="s-name ${s.face}">${esc(s.display || s.name)}</h3>
+      ${s.sub ? `<p class="s-sub">${esc(s.sub)}</p>` : ''}
+      ${s.blurb ? `<p class="s-blurb">${esc(s.blurb)}</p>` : ''}
+      <p class="s-status caps">${esc(s.status)}</p>
+    </header>
+    <div class="shelf">${s.books.map((b,i) => bookHTML(s,b,i)).join('')}</div>
+  </article>`).join('');
+
+/* filter — only offer categories that exist */
+const count = c => c === 'alle' ? SERIES.length : SERIES.filter(s => s.cat === c).length;
+const present = CATS.filter(([c]) => count(c) > 0);
+$('#filter').innerHTML = present.map(([c,l],i) => `<button type="button" data-c="${c}" aria-pressed="${i===0}">${l}<b>${count(c)}</b></button>`).join('');
+$('#filter').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.series').forEach(a => a.hidden = !(b.dataset.c === 'alle' || a.dataset.cat === b.dataset.c));
 });
 
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-  });
-}, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+/* burger */
+const burger = $('#burger'), drawer = $('#drawer');
+function setMenu(open){
+  burger.classList.toggle('open', open); drawer.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Luk menu' : 'Åbn menu');
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+burger.addEventListener('click', () => setMenu(!drawer.classList.contains('open')));
+drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+matchMedia('(min-width:821px)').addEventListener('change', e => { if(e.matches) setMenu(false); });
+
+/* lightbox */
+const lb = $('#lb'); let cur = {s:null, list:[], i:0}, opener = null;
+function showLB(){
+  const b = cur.list[cur.i], s = SERIES.find(x => x.id === cur.s);
+  $('#lbimg').src = COVERS + b.cover; $('#lbimg').alt = b.alt || b.title;
+  $('#lbcap').innerHTML = `<b>${esc(b.title)}</b> · ${esc(s.name)} · ${esc(b.n)}`;
+  $('#lbp').hidden = cur.i === 0; $('#lbn').hidden = cur.i === cur.list.length - 1;
+}
+function openLB(btn){
+  opener = btn; const s = SERIES.find(x => x.id === btn.dataset.s);
+  cur = {s:s.id, list:s.books.filter(b => b.cover), i:0};
+  cur.i = cur.list.indexOf(s.books[+btn.dataset.i]);
+  lb.classList.add('open'); document.body.style.overflow = 'hidden'; showLB(); $('#lbx').focus();
+}
+function closeLB(){ lb.classList.remove('open'); document.body.style.overflow = ''; opener && opener.focus(); }
+const step = d => { const n = cur.i + d; if(n >= 0 && n < cur.list.length){ cur.i = n; showLB(); } };
+$('#series').addEventListener('click', e => { const b = e.target.closest('button.cover'); if(b) openLB(b); });
+$('#lbx').addEventListener('click', closeLB);
+$('#lbp').addEventListener('click', () => step(-1)); $('#lbn').addEventListener('click', () => step(1));
+lb.addEventListener('click', e => { if(e.target === lb) closeLB(); });
+document.addEventListener('keydown', e => {
+  if(lb.classList.contains('open')){ if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1); }
+  else if(e.key==='Escape') setMenu(false);
+});
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.08});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
