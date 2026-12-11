@@ -28,6 +28,11 @@
   --red-hi:#d03a48;
   --gut:clamp(1.25rem,4vw,3rem);
   --head:60px;
+  --fs-label:.7rem;
+  --ls-label:.22em;
+  --fs-title:clamp(1.75rem,3.2vw,2.4rem);
+  --fs-body:.92rem;
+  --band:#111113;
   --serif:'Cormorant Garamond','Times New Roman',serif;
   --grot:'Bebas Neue','Arial Narrow',Impact,sans-serif;
   --sans:'IBM Plex Sans',system-ui,sans-serif;
@@ -39,7 +44,7 @@ img{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
 .wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gut)}
-.caps{font-family:var(--sans);font-weight:400;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase}
+.caps{font-family:var(--sans);font-weight:400;font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;line-height:1.5}
 
 /* ── HEADER ── */
 .top{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:300;background:var(--bg);border-bottom:1px solid var(--rule)}
@@ -64,7 +69,7 @@ a{color:inherit}
 
 /* ── HERO ── */
 .hero{min-height:100svh;padding-top:var(--head);display:flex;flex-direction:column;position:relative;overflow:hidden}
-.hero-copy{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(2.5rem,7vh,5rem) 2rem}
+.hero-copy{width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(2.5rem,7vh,5rem) 2rem}
 .kicker{display:flex;align-items:center;gap:1rem;color:var(--red-hi);margin-bottom:1.6rem}
 .kicker::before{content:'';width:2.6rem;height:1px;background:var(--red)}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,7.4vw,6rem);line-height:1.02;letter-spacing:-.005em;max-width:15ch}
@@ -74,14 +79,6 @@ a{color:inherit}
 .dna i{font-style:normal;color:var(--red);padding-inline:.5em}
 .by{margin-top:2.2rem;font-family:var(--serif);font-weight:500;letter-spacing:.5em;font-size:.95rem;text-transform:uppercase}
 
-.rail{position:relative;height:clamp(220px,38vh,420px);margin-top:auto;overflow:hidden;
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
-.rail::after{content:'';position:absolute;inset:0 0 auto 0;height:45%;background:linear-gradient(var(--bg),transparent);pointer-events:none}
-.track{display:flex;gap:14px;height:100%;width:max-content;animation:drift 110s linear infinite}
-.rail:hover .track{animation-play-state:paused}
-.track img{height:100%;width:auto;aspect-ratio:2/3;object-fit:cover}
-@keyframes drift{to{transform:translateX(calc(-50% - 7px))}}
-@media (prefers-reduced-motion:reduce){.track{animation:none}.rail{overflow-x:auto}}
 
 /* ── SERIES ── */
 .section-head{padding-block:clamp(4rem,9vw,7rem) 2.2rem;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.6rem}
@@ -94,19 +91,28 @@ a{color:inherit}
 .filter button[aria-pressed="true"]{color:var(--ivory);background:var(--bg2);box-shadow:inset 0 -2px 0 var(--red)}
 .filter b{font-weight:400;color:var(--red-hi);margin-left:.5em}
 
-.series{display:grid;grid-template-columns:minmax(210px,290px) 1fr;gap:clamp(1.6rem,4vw,4.5rem);padding-block:3.2rem;border-top:1px solid var(--rule)}
+#series{isolation:isolate}
+.series{position:relative;display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(1.6rem,4vw,4.5rem);padding-block:clamp(3rem,5vw,4.5rem)}
 .series[hidden]{display:none}
 .series>*{min-width:0}
+/* full-bleed band: hairline on every series, tinted background on every second visible one */
+.series::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);border-top:1px solid var(--rule)}
+.series.alt::before{background:var(--band);border-bottom:1px solid var(--rule)}
+.s-head{min-width:0}
+.s-idx{display:flex;align-items:center;gap:1rem;color:var(--ivory);margin-bottom:1.1rem}
+.s-idx::after{content:'';width:2.6rem;height:1px;background:var(--red)}
 .s-tags{display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:var(--red-hi);margin-bottom:1rem}
-.s-name{font-weight:500;line-height:.98;color:var(--ivory);overflow-wrap:anywhere}
-.s-name.grot{font-family:var(--grot);font-weight:400;font-size:clamp(2.7rem,5.2vw,4rem);letter-spacing:.035em}
-.s-name.serif{font-family:var(--serif);font-size:clamp(1.7rem,6.5vw,2.4rem);letter-spacing:.02em;text-transform:uppercase}
-.s-sub{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--muted);margin-top:.7rem}
-.s-blurb{margin-top:1.3rem;font-size:.86rem;line-height:1.7;color:var(--muted);max-width:30ch}
-.s-status{margin-top:1.5rem;color:var(--muted);display:flex;align-items:center;gap:.7rem}
+.s-name{font-weight:500;line-height:1.02;color:var(--ivory);overflow-wrap:anywhere;font-size:var(--fs-title)}
+/* both faces share one cap height: Bebas caps ≈ .70em, Cormorant caps ≈ .63em */
+.s-name.grot{font-family:var(--grot);font-weight:400;font-size:calc(var(--fs-title) * .9);letter-spacing:.04em;text-transform:uppercase}
+.s-name.serif{font-family:var(--serif);letter-spacing:.02em;text-transform:uppercase}
+.s-sub{font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.3;color:var(--muted);margin-top:.7rem}
+.s-side{display:flex;flex-direction:column;gap:1.4rem;margin-top:1.3rem}
+.s-blurb{font-size:var(--fs-body);line-height:1.7;color:var(--muted)}
+.s-status{color:var(--muted);display:flex;align-items:center;gap:.7rem}
 .s-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red)}
 
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:clamp(.9rem,2vw,1.4rem);align-content:start}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem);align-content:start}
 .book{display:flex;flex-direction:column;gap:.75rem;min-width:0}
 .cover{display:block;width:100%;aspect-ratio:2/3;overflow:hidden;background:var(--bg2);border:0;padding:0;position:relative;color:inherit;box-shadow:0 22px 40px -26px #000}
 button.cover{cursor:zoom-in}
@@ -114,12 +120,14 @@ button.cover{cursor:zoom-in}
 button.cover:hover img{transform:scale(1.035)}
 button.cover::after{content:'';position:absolute;inset:auto 0 0 0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s}
 button.cover:hover::after,button.cover:focus-visible::after{transform:scaleX(1)}
-.cap{display:flex;gap:.7rem;align-items:baseline;color:var(--muted);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
-.cap .n{color:var(--red-hi);min-width:1.4em}
+.cap{display:grid;grid-template-columns:2.4em 1fr;gap:.5rem;align-items:baseline;color:var(--muted);font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;font-weight:400;line-height:1.5}
+.cap .n{color:var(--red-hi)}
 .cap .t{color:var(--ivory);opacity:.85;line-height:1.5}
 
 /* typographic card: mirrors the cover template (title top, series+bind under, author bottom) — no invented artwork */
-.cover.ph{container-type:inline-size;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12cqw 8cqw 9cqw;background:linear-gradient(180deg,#151517,#0c0c0d);border:1px solid var(--rule);box-shadow:none;cursor:default}
+.cover.ph{container-type:inline-size;background:linear-gradient(180deg,#151517,#0c0c0d);border:1px solid var(--rule);box-shadow:none;cursor:default}
+/* cqw must be resolved on a child of the container, not on the container itself */
+.ph-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12cqw 8cqw 9cqw}
 .cover.ph::before{content:'';position:absolute;inset:0 0 auto 0;height:2px;background:var(--red);opacity:.8}
 .ph-title{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.04em;font-size:8cqw;line-height:1.15;overflow-wrap:anywhere}
 .ph-series{margin-top:4cqw;font-size:3.6cqw;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);line-height:1.6}
@@ -154,10 +162,10 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
   .nav{display:none}
   .burger{display:block}
   .series{grid-template-columns:1fr;gap:1.6rem;padding-block:2.6rem}
-  .s-blurb{max-width:46ch}
   .shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.9rem;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none;padding-bottom:.4rem}
   .shelf::-webkit-scrollbar{display:none}
   .book{flex:0 0 min(58vw,230px);scroll-snap-align:start}
+  .shelf{grid-template-columns:none}
   .filter{width:100%}
   .filter button{flex:1;padding-inline:.4rem}
   footer .wrap{grid-template-columns:1fr}
@@ -198,7 +206,6 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
       <p class="dna caps">Præcis<i>·</i>Uundgåelig<i>·</i>Nådesløs</p>
       <p class="by">Jon Bach</p>
     </div>
-    <div class="rail" aria-hidden="true"><div class="track" id="track"></div></div>
   </section>
 
   <section id="serier">
@@ -273,13 +280,21 @@ const SERIES = [
     ]},
   { id:'de-ensomme', name:'De Ensomme', cat:'fiktion', genre:'Krimi', face:'serif',
     blurb:'', status:'Under udvikling', range:'Bind I',
-    books:[ {n:'I', title:'Kyllingefangeren', wip:true} ]},
+    books:[ {n:'I', title:'Kyllingefangeren', wip:true, cover:'de-ensomme-kyllingefangeren.jpg', alt:'Kyllingefangeren, De Ensomme bind I — en sammenkrøbet kylling i en lysstribe, skyggen af en mand bag den'} ]},
   { id:'oliver', name:'Oliver fra Lyngby', sub:'Den Kognitive Gæld', cat:'fiktion', genre:'Romantrilogi', face:'serif',
     blurb:'', status:'Under udvikling', range:'Bind I–III',
-    books:[ {n:'I', title:'Belønningen'}, {n:'II', title:'Tolerancen'}, {n:'III', title:'Kontrollen'} ]},
+    books:[
+      {n:'I',   title:'Belønningen', cover:'oliver-belonningen.jpg', alt:'Belønningen, Oliver fra Lyngby bind I — mand set bagfra på en villavej i skumringen, oplyst kontor i vinduet'},
+      {n:'II',  title:'Tolerancen', cover:'oliver-tolerancen.jpg',  alt:'Tolerancen, Oliver fra Lyngby bind II — udmattet mand i en kontorstol bag glasvæg'},
+      {n:'III', title:'Kontrollen', cover:'oliver-kontrollen.jpg',  alt:'Kontrollen, Oliver fra Lyngby bind III — mand der sidder på en bådebro ved en sø i tusmørke'}
+    ]},
   { id:'anders', name:'Anders', cat:'non-fiktion', genre:'Fortællende non-fiktion', face:'serif',
     blurb:'', status:'Under udvikling', range:'Del I–III',
-    books:[ {n:'I', title:'Skrøbeligheden'}, {n:'II', title:'Sporet'}, {n:'III', title:'Exit'} ]}
+    books:[
+      {n:'I',   title:'Skrøbeligheden', cover:'anders-besvaerligt.jpg', alt:'Forside: Hvorfor er alt blevet så besværligt? — mand på en stige med en smart-pære og en manual'},
+      {n:'II',  title:'Sporet', cover:'anders-effektivt.jpg',   alt:'Forside: Hvorfor skal alt være så effektivt? — tomt kontor foran en industrirobot'},
+      {n:'III', title:'Exit', cover:'anders-noget.jpg',       alt:'Forside: Hvorfor gør de ikke bare noget? — tomt mødebord med en lærredsstol for bordenden'}
+    ]}
 ];
 /* ═══════════════════════ slut på data ═══════════════════════ */
 
@@ -288,9 +303,6 @@ const CATS = [['alle','Alle'],['fiktion','Fiktion'],['non-fiktion','Non-fiktion'
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* hero rail: every cover that exists, twice for a seamless loop */
-const allCovers = SERIES.flatMap(s => s.books.filter(b => b.cover));
-$('#track').innerHTML = [0,1].map(() => allCovers.map(b => `<img src="${COVERS+b.cover}" alt="" loading="eager" decoding="async">`).join('')).join('');
 
 /* series */
 function bookHTML(s, b, i){
@@ -298,19 +310,27 @@ function bookHTML(s, b, i){
   if (b.cover){
     return `<figure class="book"><button class="cover" data-s="${s.id}" data-i="${i}" aria-label="Se forsiden til ${esc(b.title)} i stort format"><img src="${COVERS+b.cover}" alt="${esc(b.alt||b.title)}" loading="lazy" decoding="async"></button>${cap}</figure>`;
   }
-  return `<figure class="book"><div class="cover ph" role="img" aria-label="${esc(b.title)} — forsidekoncept følger"><div class="ph-title">${esc(b.title)}</div><div class="ph-series">${esc(s.name)} · ${esc(b.n)}</div><div class="ph-soon">Forside følger</div><div class="ph-by">Jon Bach</div></div>${cap}</figure>`;
+  return `<figure class="book"><div class="cover ph" role="img" aria-label="${esc(b.title)} — forsidekoncept følger"><div class="ph-in"><div class="ph-title">${esc(b.title)}</div><div class="ph-series">${esc(s.name)} · ${esc(b.n)}</div><div class="ph-soon">Forside følger</div><div class="ph-by">Jon Bach</div></div></div>${cap}</figure>`;
 }
-$('#series').innerHTML = SERIES.map(s => `
+$('#series').innerHTML = SERIES.map((s, n) => `
   <article class="series reveal" data-cat="${s.cat}" id="${s.id}">
-    <header>
-      <div class="s-tags caps"><span>${s.cat === 'fiktion' ? 'Fiktion' : 'Non-fiktion'}</span><span>${esc(s.genre)}</span><span>${esc(s.range)}</span></div>
-      <h3 class="s-name ${s.face}">${esc(s.display || s.name)}</h3>
-      ${s.sub ? `<p class="s-sub">${esc(s.sub)}</p>` : ''}
-      ${s.blurb ? `<p class="s-blurb">${esc(s.blurb)}</p>` : ''}
-      <p class="s-status caps">${esc(s.status)}</p>
-    </header>
+    <div class="s-head">
+      <div class="s-main">
+        <div class="s-idx caps"><span>${String(n+1).padStart(2,'0')}</span></div>
+        <div class="s-tags caps"><span>${s.cat === 'fiktion' ? 'Fiktion' : 'Non-fiktion'}</span><span>${esc(s.genre)}</span><span>${esc(s.range)}</span></div>
+        <h3 class="s-name ${s.face}">${esc(s.display || s.name)}</h3>
+        ${s.sub ? `<p class="s-sub">${esc(s.sub)}</p>` : ''}
+      </div>
+      <div class="s-side">
+        ${s.blurb ? `<p class="s-blurb">${esc(s.blurb).replace(/\.\s+/g, '.<br>')}</p>` : ''}
+        <p class="s-status caps">${esc(s.status)}</p>
+      </div>
+    </div>
     <div class="shelf">${s.books.map((b,i) => bookHTML(s,b,i)).join('')}</div>
   </article>`).join('');
+/* tint every second *visible* series */
+function band(){ let k = 0; document.querySelectorAll('.series').forEach(a => { a.classList.toggle('alt', !a.hidden && (k++ % 2 === 1)); }); }
+band();
 
 /* filter — only offer categories that exist */
 const count = c => c === 'alle' ? SERIES.length : SERIES.filter(s => s.cat === c).length;
@@ -320,6 +340,7 @@ $('#filter').addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
   document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x === b));
   document.querySelectorAll('.series').forEach(a => a.hidden = !(b.dataset.c === 'alle' || a.dataset.cat === b.dataset.c));
+  band();
 });
 
 /* burger */
