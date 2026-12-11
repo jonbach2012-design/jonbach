@@ -3,15 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jon Bach — Forfatter</title>
-<meta name="description" content="Jon Bach. Samme forfatter, forskellige universer: System Noir, Romaner, Satire og Non-fiktion.">
+<title>Jon Bach — Reverse Engineering Reality</title>
+<meta name="description" content="Det, vi skaber. Det, der former os. System Noir · Romaner · Satire · Non-fiktion.">
 <link rel="canonical" href="https://jonbach.dk/">
+<!-- Social sharing. Skal afspejle BRAND i scriptet (descriptor + billeder). Billedfilerne har versionsnummer i navnet for at omgå preview-cache: skift v2 → v3 ved ny grafik. -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Jon Bach — Forfatter">
+<meta property="og:site_name" content="Jon Bach">
+<meta property="og:locale" content="da_DK">
+<meta property="og:title" content="Jon Bach — Reverse Engineering Reality">
 <meta property="og:description" content="Det, vi skaber. Det, der former os. System Noir · Romaner · Satire · Non-fiktion.">
 <meta property="og:url" content="https://jonbach.dk/">
-<meta property="og:image" content="https://jonbach.dk/assets/covers/og.jpg">
+<meta property="og:image" content="https://jonbach.dk/assets/brand/jonbach-brand-og-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jon Bach — Reverse Engineering Reality. Det, vi skaber. Det, der former os.">
+<meta property="og:image" content="https://jonbach.dk/assets/brand/jonbach-brand-square-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Jon Bach — Reverse Engineering Reality. Det, vi skaber. Det, der former os.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jon Bach — Reverse Engineering Reality">
+<meta name="twitter:description" content="Det, vi skaber. Det, der former os. System Noir · Romaner · Satire · Non-fiktion.">
+<meta name="twitter:image" content="https://jonbach.dk/assets/brand/jonbach-brand-og-v2.jpg">
+<meta name="twitter:image:alt" content="Jon Bach — Reverse Engineering Reality. Det, vi skaber. Det, der former os.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -53,7 +69,9 @@ a{color:inherit}
 /* ── HEADER ── */
 .top{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:300;background:var(--bg);border-bottom:1px solid var(--rule)}
 .top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
-.mark{font-family:var(--serif);font-weight:500;font-size:1.05rem;letter-spacing:.42em;text-decoration:none;text-transform:uppercase;padding-left:.1em}
+.mark{display:flex;flex-direction:column;gap:.4rem;text-decoration:none;line-height:1;padding-left:.1em}
+.mark-name{font-family:var(--serif);font-weight:500;font-size:1.05rem;letter-spacing:.42em;text-transform:uppercase}
+.mark-sub{font-family:var(--sans);font-weight:400;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
 .nav{display:flex;gap:2.2rem;list-style:none}
 .nav a{color:var(--muted);text-decoration:none;transition:color .2s}
 .nav a:hover{color:var(--ivory)}
@@ -69,7 +87,6 @@ a{color:inherit}
 .drawer.open{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.4,0,.2,1),visibility 0s}
 .drawer a{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2.2rem,10vw,3.4rem);line-height:1.1;text-decoration:none;padding:1rem 0;border-bottom:1px solid var(--rule)}
 .drawer a:hover{color:var(--muted)}
-.drawer .d-meta{margin-top:auto;color:var(--muted)}
 
 /* ── AUTHOR HERO ── */
 .hero{padding-top:var(--head)}
@@ -154,7 +171,6 @@ button.cover:hover::after,button.cover:focus-visible::after{transform:scaleX(1)}
 footer{margin-top:3rem;border-top:1px solid var(--rule);padding-block:3.5rem 3rem}
 footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-items:end}
 .f-name{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:.42em;text-transform:uppercase}
-.f-brand{margin-top:.8rem;color:var(--muted)}
 .f-links{display:flex;flex-direction:column;gap:.9rem;align-items:flex-end}
 .f-links a{text-decoration:none;color:var(--ivory);border-bottom:1px solid var(--rule);padding-bottom:.35rem;transition:border-color .2s,color .2s}
 .f-links a:hover{border-color:var(--ivory);color:#fff}
@@ -203,7 +219,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#top">Jon Bach</a>
+    <a class="mark" href="#top"><span class="mark-name">Jon Bach</span><span class="mark-sub" data-brand="descriptor">Reverse Engineering Reality</span></a>
     <ul class="nav caps">
       <li><a href="#serier">Universer</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
@@ -217,7 +233,6 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
   <a href="#serier">Universer</a>
   <a href="#kontakt">Kontakt</a>
   <a href="/corporate/">Corporate</a>
-  <div class="d-meta caps">Jon Bach · Forfatter</div>
 </nav>
 
 <main id="top">
@@ -238,10 +253,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
 
 <footer id="kontakt">
   <div class="wrap">
-    <div>
-      <div class="f-name">Jon Bach</div>
-      <div class="f-brand caps">Forfatter</div>
-    </div>
+    <div class="f-name">Jon Bach</div>
     <div class="f-links caps">
       <a href="mailto:jonbach2012@gmail.com">jonbach2012@gmail.com</a>
       <a href="/corporate/">Corporate — procurement, compliance &amp; IT →</a>
@@ -290,6 +302,16 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
 
    Layout vælges automatisk: 1 synlig bog = Modul B (stor forside), flere = Modul A (hylde).
    ════════════════════════════════════════════════════════════ */
+/* Moderbrand. Descriptoren sættes i headeren herfra (HTML'en har samme tekst som fallback).
+   Metadata i <head> er statisk (crawlere kører ikke JS) og skal afspejle disse værdier. */
+const BRAND = {
+  name:'Jon Bach',
+  descriptor:'Reverse Engineering Reality',
+  statement:'Det, vi skaber. Det, der former os.',
+  assets:{ master:'assets/brand/jonbach-brand-v2.jpg', og:'assets/brand/jonbach-brand-og-v2.jpg', square:'assets/brand/jonbach-brand-square-v2.jpg' }
+};
+document.querySelectorAll('[data-brand="descriptor"]').forEach(e => { e.textContent = BRAND.descriptor; });
+
 const BRANDS = [
   { id:'system-noir', name:'System Noir', kind:'fiktion', identity:['Præcis','Uundgåelig','Nådesløs'],
     statement:'Forbrydelsen er symptomet. Systemet er historien.',
@@ -401,7 +423,7 @@ function CollectionSection(s, books){
   const tags = [ s.brand && brandOf(s.brand).kind === 'fiktion' ? 'Fiktion' : '', s.genre, s.range ].filter(Boolean);
   let shelf;
   if (single){
-    const b = books[0], showTitle = b.title && b.title !== s.name, hasDetail = showTitle || (b.text && b.text.length);
+    const b = books[0], hasDetail = !!(b.text && b.text.length), showTitle = hasDetail && b.title && b.title !== s.name;
     shelf = `<div class="shelf single">${BookCard(s, b, s.books.indexOf(b), hasDetail)}${hasDetail ? `<div class="detail">${showTitle ? `<h4 class="d-title">${esc(b.title)}</h4>` : ''}${b.text && b.text.length ? `<div class="d-text">${b.text.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}</div>` : ''}</div>`;
   } else {
     shelf = `<div class="shelf">${books.map(b => BookCard(s, b, s.books.indexOf(b), false)).join('')}</div>`;
