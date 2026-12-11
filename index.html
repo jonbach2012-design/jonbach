@@ -68,8 +68,8 @@ a{color:inherit}
 .drawer .d-meta{margin-top:auto;color:var(--muted)}
 
 /* ── HERO ── */
-.hero{min-height:100svh;padding-top:var(--head);display:flex;flex-direction:column;position:relative;overflow:hidden}
-.hero-copy{width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(2.5rem,7vh,5rem) 2rem}
+.hero{padding-top:var(--head);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hero-copy{width:100%;display:flex;flex-direction:column;padding-block:clamp(2rem,6vh,3.5rem) clamp(1rem,3vh,2rem)}
 .kicker{display:flex;align-items:center;gap:1rem;color:var(--red-hi);margin-bottom:1.6rem}
 .kicker::before{content:'';width:2.6rem;height:1px;background:var(--red)}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,7.4vw,6rem);line-height:1.02;letter-spacing:-.005em;max-width:15ch}
@@ -81,7 +81,7 @@ a{color:inherit}
 
 
 /* ── SERIES ── */
-.section-head{padding-block:clamp(4rem,9vw,7rem) 2.2rem;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.6rem}
+.section-head{padding-block:clamp(2rem,4vw,3.5rem) 2.2rem;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.6rem}
 .section-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4.6vw,3.4rem);line-height:1.05}
 .section-head h2 em{font-style:italic;font-weight:400;color:var(--muted)}
 .filter{display:flex;border:1px solid var(--rule)}
@@ -109,6 +109,10 @@ a{color:inherit}
 .s-sub{font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.3;color:var(--muted);margin-top:.7rem}
 .s-side{display:flex;flex-direction:column;gap:1.4rem;margin-top:1.3rem}
 .s-blurb{font-size:var(--fs-body);line-height:1.7;color:var(--muted)}
+.s-prog{list-style:none;display:flex;flex-direction:column;gap:.9rem}
+.s-prog li{display:grid;grid-template-columns:1.2rem 1fr;gap:.6rem;font-size:var(--fs-body);line-height:1.5;color:var(--muted)}
+.s-prog .n{color:var(--red-hi);font-size:var(--fs-label);letter-spacing:var(--ls-label);padding-top:.25rem}
+.s-prog b{display:block;color:var(--ivory);font-weight:400;font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;margin-bottom:.15rem}
 .s-status{color:var(--muted);display:flex;align-items:center;gap:.7rem}
 .s-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red)}
 
@@ -147,9 +151,11 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
 /* ── LIGHTBOX ── */
 .lb{position:fixed;inset:0;z-index:400;background:rgba(6,6,7,.97);display:none;flex-direction:column;align-items:center;justify-content:center;padding:4.5rem 1rem 1.5rem}
 .lb.open{display:flex}
-.lb img{max-width:min(92vw,720px);max-height:76vh;width:auto;height:auto;object-fit:contain;box-shadow:0 30px 80px -30px #000}
+.lb img{max-width:min(92vw,720px);max-height:min(76vh,calc(100svh - 15rem));width:auto;height:auto;object-fit:contain;box-shadow:0 30px 80px -30px #000}
 .lb-cap{margin-top:1.2rem;text-align:center;color:var(--muted)}
 .lb-cap b{color:var(--ivory);font-weight:400}
+.lb-text{margin-top:.9rem;max-width:46ch;text-align:center;color:var(--muted);font-size:var(--fs-body);line-height:1.6}
+.lb-text:empty{display:none}
 .lb button{position:absolute;background:none;border:0;color:var(--ivory);cursor:pointer;font:inherit;width:48px;height:48px;font-size:1.6rem;line-height:1}
 .lb .x{top:.8rem;right:.8rem}
 .lb .p,.lb .nx{top:50%;transform:translateY(-50%)}
@@ -171,6 +177,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
   footer .wrap{grid-template-columns:1fr}
   .f-links{align-items:flex-start}
   .lb .p,.lb .nx{top:auto;bottom:.8rem;transform:none}
+  .lb{padding-bottom:4.8rem}
 }
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
@@ -239,6 +246,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
   <button class="p" id="lbp" aria-label="Forrige">‹</button>
   <img id="lbimg" alt="">
   <div class="lb-cap caps" id="lbcap"></div>
+  <div class="lb-text" id="lbtext"></div>
   <button class="nx" id="lbn" aria-label="Næste">›</button>
 </div>
 
@@ -288,12 +296,20 @@ const SERIES = [
       {n:'II',  title:'Tolerancen', cover:'oliver-tolerancen.jpg',  alt:'Tolerancen, Oliver fra Lyngby bind II — udmattet mand i en kontorstol bag glasvæg'},
       {n:'III', title:'Kontrollen', cover:'oliver-kontrollen.jpg',  alt:'Kontrollen, Oliver fra Lyngby bind III — mand der sidder på en bådebro ved en sø i tusmørke'}
     ]},
-  { id:'anders', name:'Anders', cat:'non-fiktion', genre:'Fortællende non-fiktion', face:'serif',
+  { id:'anders', name:'Anders', cat:'fiktion', genre:'Roman', face:'serif',
     blurb:'', status:'Under udvikling', range:'Del I–III',
     books:[
       {n:'I',   title:'Skrøbeligheden', cover:'anders-besvaerligt.jpg', alt:'Forside: Hvorfor er alt blevet så besværligt? — mand på en stige med en smart-pære og en manual'},
       {n:'II',  title:'Sporet', cover:'anders-effektivt.jpg',   alt:'Forside: Hvorfor skal alt være så effektivt? — tomt kontor foran en industrirobot'},
       {n:'III', title:'Exit', cover:'anders-noget.jpg',       alt:'Forside: Hvorfor gør de ikke bare noget? — tomt mødebord med en lærredsstol for bordenden'}
+    ]},
+  { id:'the-choice-trilogy', name:'The Choice Trilogy', cat:'non-fiktion', genre:'Trilogi', face:'serif',
+    blurb:'', status:'Forsidekoncepter', range:'Bind I–III',
+    progression:[['The Field','Hvem arver mulighederne?'],['The Switch','Hvem kontrollerer vores valgmuligheder?'],['The Rebuild','Hvordan genskaber vi reel valgfrihed?']],
+    books:[
+      {n:'I',   title:'The Field',   text:['Arv, ejerskab og ulige muligheder.','Fortidens fordeling former fremtidens vindere.','Hvem får retten til at bygge videre?'], cover:'the-field.jpg',   alt:'The Field — Who Gets to Inherit the Future? Egetræ og gård på en pløjet mark i solnedgang, en lysende DNA-streng på himlen'},
+      {n:'II',  title:'The Switch',  text:['Teknologi, afhængighed og kontrol.','Adgang erstatter ejerskab, og bekvemmelighed skaber magt.','Frihed kræver muligheden for at vælge fra.'], cover:'the-switch.jpg',  alt:'The Switch — How to Stay Free in a World You Have to Rent. Gylden tænd/sluk-knap med printbane-linjer på mørk baggrund'},
+      {n:'III', title:'The Rebuild', text:['Institutioner, handlekraft og fælles løsninger.','Fra koncentreret magt til reel valgfrihed.','Fremtiden skal kunne formes af flere.'], cover:'the-rebuild.jpg', alt:'The Rebuild — How We Make Choice Possible Again. En hånd bærer en lysende gylden bygning foran en mørk skyline'}
     ]}
 ];
 /* ═══════════════════════ slut på data ═══════════════════════ */
@@ -306,7 +322,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 
 /* series */
 function bookHTML(s, b, i){
-  const cap = `<figcaption class="cap"><span class="n">${esc(b.n)}</span><span class="t">${esc(b.theme || (b.wip ? 'Arbejdstitel' : ''))}</span></figcaption>`;
+  const cap = `<figcaption class="cap"><span class="n">${esc(b.n)}</span><span class="t">${esc(b.theme || (b.text ? b.text[0] : (b.wip ? 'Arbejdstitel' : '')))}</span></figcaption>`;
   if (b.cover){
     return `<figure class="book"><button class="cover" data-s="${s.id}" data-i="${i}" aria-label="Se forsiden til ${esc(b.title)} i stort format"><img src="${COVERS+b.cover}" alt="${esc(b.alt||b.title)}" loading="lazy" decoding="async"></button>${cap}</figure>`;
   }
@@ -323,6 +339,7 @@ $('#series').innerHTML = SERIES.map((s, n) => `
       </div>
       <div class="s-side">
         ${s.blurb ? `<p class="s-blurb">${esc(s.blurb).replace(/\.\s+/g, '.<br>')}</p>` : ''}
+        ${s.progression ? `<ol class="s-prog">${s.progression.map(([t,q],k) => `<li><span class="n">${k+1}</span><span><b>${esc(t)}</b>${esc(q)}</span></li>`).join('')}</ol>` : ''}
         <p class="s-status caps">${esc(s.status)}</p>
       </div>
     </div>
@@ -360,6 +377,7 @@ function showLB(){
   const b = cur.list[cur.i], s = SERIES.find(x => x.id === cur.s);
   $('#lbimg').src = COVERS + b.cover; $('#lbimg').alt = b.alt || b.title;
   $('#lbcap').innerHTML = `<b>${esc(b.title)}</b> · ${esc(s.name)} · ${esc(b.n)}`;
+  $('#lbtext').innerHTML = (b.text || []).map(t => `<p>${esc(t)}</p>`).join('');
   $('#lbp').hidden = cur.i === 0; $('#lbn').hidden = cur.i === cur.list.length - 1;
 }
 function openLB(btn){
