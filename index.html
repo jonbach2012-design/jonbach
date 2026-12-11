@@ -172,8 +172,9 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
   .shelf::-webkit-scrollbar{display:none}
   .book{flex:0 0 min(58vw,230px);scroll-snap-align:start}
   .shelf{grid-template-columns:none}
-  .filter{width:100%}
-  .filter button{flex:1;padding-inline:.4rem}
+  .filter{width:100%;flex-wrap:wrap;border:0;gap:.5rem}
+  .filter button{flex:0 0 auto;border:1px solid var(--rule);padding-inline:1rem}
+  .filter button:last-child{border-right:1px solid var(--rule)}
   footer .wrap{grid-template-columns:1fr}
   .f-links{align-items:flex-start}
   .lb .p,.lb .nx{top:auto;bottom:.8rem;transform:none}
@@ -267,7 +268,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
    Nye forsider: læg JPEG (ca. 800 px bred, 2:3) i assets/covers/.
    ════════════════════════════════════════════════════════════ */
 const SERIES = [
-  { id:'familien-kjaer', name:'Familien Kjær', cat:'fiktion', genre:'Krimi', face:'grot',
+  { id:'familien-kjaer', name:'Familien Kjær', cat:'fiktion', group:'krimi', genre:'Krimi', face:'grot',
     blurb:'Intim og psykologisk. Relationer og hverdagsmiljøer. Det skjulte i det almindelige.',
     status:'Forsidekoncepter', range:'Bind I–IV',
     books:[
@@ -276,7 +277,7 @@ const SERIES = [
       {n:'III',title:'Tarantellen', theme:'Indflydelse',  cover:'tarantellen.jpg', alt:'Tarantel i et glasterrarium bag et underskrevet gældsbrev'},
       {n:'IV', title:'Høsten',      theme:'Moral · fællesskab', cover:'hosten.jpg', alt:'To mænd skåler i uklar æblemost foran en gammel æblepresse'}
     ]},
-  { id:'menneskearkitekten', name:'Menneskearkitekten', display:'Menneske\u00ADarkitekten', cat:'fiktion', genre:'Krimi', face:'serif',
+  { id:'menneskearkitekten', name:'Menneskearkitekten', display:'Menneske\u00ADarkitekten', cat:'fiktion', group:'krimi', genre:'Krimi', face:'serif',
     blurb:'Monumental og systemisk. Institutioner, magt og systemer. Mennesket underordnet systemet.',
     status:'Forsidekoncepter', range:'Bind I–V',
     books:[
@@ -286,24 +287,28 @@ const SERIES = [
       {n:'IV', title:'Renselsen',   theme:'Legitimering', cover:'renselsen.jpg',    alt:'Tom talerstol under et banner foran en menneskemængde med lysende telefoner'},
       {n:'V',  title:'Skabelsen',   theme:'Det unødvendige menneske', cover:'skabelsen.jpg', alt:'Svømmehal om natten med en grøn performance-skærm'}
     ]},
-  { id:'de-ensomme', name:'De Ensomme', cat:'fiktion', genre:'Krimi', face:'serif',
+  { id:'de-ensomme', name:'De Ensomme', cat:'fiktion', group:'krimi', genre:'Krimi', face:'serif',
     blurb:'', status:'Under udvikling', range:'Bind I',
     books:[ {n:'I', title:'Kyllingefangeren', wip:true, cover:'de-ensomme-kyllingefangeren.jpg', alt:'Kyllingefangeren, De Ensomme bind I — en sammenkrøbet kylling i en lysstribe, skyggen af en mand bag den'} ]},
-  { id:'oliver', name:'Oliver fra Lyngby', sub:'Den Kognitive Gæld', cat:'fiktion', genre:'Romantrilogi', face:'serif',
+  { id:'oliver', name:'Oliver fra Lyngby', sub:'Den Kognitive Gæld', cat:'fiktion', group:'romaner', genre:'Romantrilogi', face:'serif',
     blurb:'', status:'Under udvikling', range:'Bind I–III',
     books:[
       {n:'I',   title:'Belønningen', cover:'oliver-belonningen.jpg', alt:'Belønningen, Oliver fra Lyngby bind I — mand set bagfra på en villavej i skumringen, oplyst kontor i vinduet'},
       {n:'II',  title:'Tolerancen', cover:'oliver-tolerancen.jpg',  alt:'Tolerancen, Oliver fra Lyngby bind II — udmattet mand i en kontorstol bag glasvæg'},
       {n:'III', title:'Kontrollen', cover:'oliver-kontrollen.jpg',  alt:'Kontrollen, Oliver fra Lyngby bind III — mand der sidder på en bådebro ved en sø i tusmørke'}
     ]},
-  { id:'anders', name:'Anders', cat:'fiktion', genre:'Roman', face:'serif',
+  { id:'anders', name:'Anders', cat:'fiktion', group:'romaner', genre:'Roman', face:'serif',
     blurb:'', status:'Under udvikling', range:'Del I–III',
     books:[
       {n:'I',   title:'Skrøbeligheden', cover:'anders-besvaerligt.jpg', alt:'Forside: Hvorfor er alt blevet så besværligt? — mand på en stige med en smart-pære og en manual'},
       {n:'II',  title:'Sporet', cover:'anders-effektivt.jpg',   alt:'Forside: Hvorfor skal alt være så effektivt? — tomt kontor foran en industrirobot'},
       {n:'III', title:'Exit', cover:'anders-noget.jpg',       alt:'Forside: Hvorfor gør de ikke bare noget? — tomt mødebord med en lærredsstol for bordenden'}
     ]},
-  { id:'the-choice-trilogy', name:'The Choice Trilogy', cat:'non-fiktion', genre:'Trilogi', face:'serif',
+  { id:'how-the-fuck', name:'How the Fuck', sub:'En international satirerejse i magtens bizarre virkelighed', cat:'fiktion', group:'satire', genre:'Satire · små fortællinger', face:'grot',
+    blurb:'Skarp og respektløs samfundssatire. Magt, tillid og institutionelt vanvid. Når virkeligheden overgår satiren. Om magt, tillid og kollektiv idioti.',
+    status:'Under udvikling', range:'',
+    books:[ {n:'', title:'How the Fuck', cover:'how-the-fuck.jpg', ratio:'977 / 1609', alt:'How the Fuck — en international satirerejse i magtens bizarre virkelighed. Skråtstillet cyan titel på sort baggrund'} ]},
+  { id:'the-choice-trilogy', name:'The Choice Trilogy', cat:'non-fiktion', group:'non-fiktion', genre:'Trilogi', face:'serif',
     blurb:'', status:'Forsidekoncepter', range:'Bind I–III',
     progression:[['The Field','Hvem arver mulighederne?'],['The Switch','Hvem kontrollerer vores valgmuligheder?'],['The Rebuild','Hvordan genskaber vi reel valgfrihed?']],
     books:[
@@ -315,25 +320,27 @@ const SERIES = [
 /* ═══════════════════════ slut på data ═══════════════════════ */
 
 const COVERS = 'assets/covers/';
-const CATS = [['alle','Alle'],['fiktion','Fiktion'],['non-fiktion','Non-fiktion']];
+const CATS = [['alle','Alle'],['krimi','Krimi'],['romaner','Romaner'],['satire','Satire'],['non-fiktion','Non-fiktion']];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 
 /* series */
 function bookHTML(s, b, i){
-  const cap = `<figcaption class="cap"><span class="n">${esc(b.n)}</span><span class="t">${esc(b.theme || (b.text ? b.text[0] : (b.wip ? 'Arbejdstitel' : '')))}</span></figcaption>`;
+  const hasCap = b.n || b.theme || b.text || b.wip;
+  const ar = b.ratio ? ` style="aspect-ratio:${b.ratio}"` : '';
+  const cap = !hasCap ? '' : `<figcaption class="cap"><span class="n">${esc(b.n)}</span><span class="t">${esc(b.theme || (b.text ? b.text[0] : (b.wip ? 'Arbejdstitel' : '')))}</span></figcaption>`;
   if (b.cover){
-    return `<figure class="book"><button class="cover" data-s="${s.id}" data-i="${i}" aria-label="Se forsiden til ${esc(b.title)} i stort format"><img src="${COVERS+b.cover}" alt="${esc(b.alt||b.title)}" loading="lazy" decoding="async"></button>${cap}</figure>`;
+    return `<figure class="book"><button class="cover"${ar} data-s="${s.id}" data-i="${i}" aria-label="Se forsiden til ${esc(b.title)} i stort format"><img src="${COVERS+b.cover}" alt="${esc(b.alt||b.title)}" loading="lazy" decoding="async"></button>${cap}</figure>`;
   }
   return `<figure class="book"><div class="cover ph" role="img" aria-label="${esc(b.title)} — forsidekoncept følger"><div class="ph-in"><div class="ph-title">${esc(b.title)}</div><div class="ph-series">${esc(s.name)} · ${esc(b.n)}</div><div class="ph-soon">Forside følger</div><div class="ph-by">Jon Bach</div></div></div>${cap}</figure>`;
 }
 $('#series').innerHTML = SERIES.map((s, n) => `
-  <article class="series reveal" data-cat="${s.cat}" id="${s.id}">
+  <article class="series reveal" data-cat="${s.cat}" data-group="${s.group}" id="${s.id}">
     <div class="s-head">
       <div class="s-main">
         <div class="s-idx caps"><span>${String(n+1).padStart(2,'0')}</span></div>
-        <div class="s-tags caps"><span>${s.cat === 'fiktion' ? 'Fiktion' : 'Non-fiktion'}</span><span>${esc(s.genre)}</span><span>${esc(s.range)}</span></div>
+        <div class="s-tags caps"><span>${s.cat === 'fiktion' ? 'Fiktion' : 'Non-fiktion'}</span><span>${esc(s.genre)}</span>${s.range ? `<span>${esc(s.range)}</span>` : ''}</div>
         <h3 class="s-name ${s.face}">${esc(s.display || s.name)}</h3>
         ${s.sub ? `<p class="s-sub">${esc(s.sub)}</p>` : ''}
       </div>
@@ -350,13 +357,13 @@ function band(){ let k = 0; document.querySelectorAll('.series').forEach(a => { 
 band();
 
 /* filter — only offer categories that exist */
-const count = c => c === 'alle' ? SERIES.length : SERIES.filter(s => s.cat === c).length;
+const count = c => c === 'alle' ? SERIES.length : SERIES.filter(s => s.group === c).length;
 const present = CATS.filter(([c]) => count(c) > 0);
 $('#filter').innerHTML = present.map(([c,l],i) => `<button type="button" data-c="${c}" aria-pressed="${i===0}">${l}<b>${count(c)}</b></button>`).join('');
 $('#filter').addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
   document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  document.querySelectorAll('.series').forEach(a => a.hidden = !(b.dataset.c === 'alle' || a.dataset.cat === b.dataset.c));
+  document.querySelectorAll('.series').forEach(a => a.hidden = !(b.dataset.c === 'alle' || a.dataset.group === b.dataset.c));
   band();
 });
 
