@@ -299,6 +299,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
                Sættes på serien; en bog kan overstyre enkelte felter med eget status-objekt.
                Visningen afledes automatisk (laveste trin blandt de synlige bøger).
      order   : valgfri sortering inden for brandet (ellers rækkefølgen i listen)
+     module  : valgfri 'A' = tving hylde-layoutet (Modul A) også ved én bog; ellers vælges automatisk
      visible : false skjuler serien
      progression : valgfri liste [[titel, spørgsmål], …]
 
@@ -351,9 +352,13 @@ const SERIES = [
       {n:'IV', title:'Renselsen',   theme:'Legitimering', cover:'renselsen.jpg',    alt:'Tom talerstol under et banner foran en menneskemængde med lysende telefoner'},
       {n:'V',  title:'Skabelsen',   theme:'Det unødvendige menneske', cover:'skabelsen.jpg', alt:'Svømmehal om natten med en grøn performance-skærm'}
     ]},
-  { id:'de-ensomme', brand:'system-noir', name:'De Ensomme', genre:'Krimi', face:'serif',
-    blurb:'', status:{manuscript:'udvikling'}, range:'Bind I',
-    books:[ {n:'I', title:'Kyllingefangeren', wip:true, cover:'de-ensomme-kyllingefangeren.jpg', alt:'Kyllingefangeren, De Ensomme bind I — en sammenkrøbet kylling i en lysstribe, skyggen af en mand bag den'} ]},
+  { id:'de-ensomme', brand:'system-noir', name:'De Ensomme', genre:'Krimi', face:'serif', module:'A',
+    sub:'Absurd kriminalitet. Troværdige mennesker. Alvorlige konsekvenser.',
+    blurb:'Brutal og grænseoverskridende. Ensomhed, tilhørsforhold og organiseret kriminalitet. Mennesket som handelsvare.',
+    status:{manuscript:'faerdigt'}, range:'Bind I',
+    books:[ {n:'I', title:'Kyllingefangeren', theme:'Tilhørsforhold',
+      text:['Da fugleinfluenzaen rammer Nordjylland, ser kyllingefangeren René en forretningsmulighed. Men i mødet med international organiseret kriminalitet opdager han, at frihed har en pris.','En samfundskritisk kriminalroman om grådighed, ensomhed og behovet for at være nogen for nogen. Fortalt med nordjysk tørhed og kulsort humor.'],
+      cover:'de-ensomme-kyllingefangeren.jpg', alt:'Kyllingefangeren, De Ensomme bind I — en sammenkrøbet kylling i en lysstribe, skyggen af en mand bag den'} ]},
   { id:'oliver', brand:'romaner', name:'Oliver fra Lyngby', sub:'Den Kognitive Gæld', genre:'Romantrilogi', face:'serif',
     blurb:'', status:{manuscript:'udvikling'}, range:'Bind I–III',
     books:[
@@ -440,7 +445,7 @@ function BookCard(s, b, i, withDetail){
 
 /* ── CollectionSection: Modul B ved 1 synlig bog, ellers Modul A ── */
 function CollectionSection(s, books){
-  const single = books.length === 1;
+  const single = books.length === 1 && s.module !== 'A';
   const status = statusLabel(s, books);
   const tags = [ s.brand && brandOf(s.brand).kind === 'fiktion' ? 'Fiktion' : '', s.genre, s.range ].filter(Boolean);
   let shelf;
