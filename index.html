@@ -6,14 +6,14 @@
 <title>Jon Bach — Reverse Engineering Reality</title>
 <meta name="description" content="Det, vi skaber. Det, der former os. System Noir · Romaner · Satire · Non-fiktion.">
 <link rel="canonical" href="https://jonbach.dk/">
-<!-- Social sharing. Skal afspejle BRAND i scriptet (descriptor + billeder). Billedfilerne har versionsnummer i navnet for at omgå preview-cache: skift v2 → v3 ved ny grafik. -->
+<!-- Social sharing. Skal afspejle BRAND i scriptet (descriptor + billeder). Billedfilerne har versionsnummer i navnet for at omgå preview-cache: skift versionsnummer (v3 → v4) ved ny grafik. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jon Bach">
 <meta property="og:locale" content="da_DK">
 <meta property="og:title" content="Jon Bach — Reverse Engineering Reality">
-<meta property="og:description" content="Det, vi skaber. Det, der former os. System Noir · Romaner · Satire · Non-fiktion.">
+<meta property="og:description" content="Det, vi skaber. Det, der former os.&#10;System Noir · Romaner · Satire · Non-fiktion.">
 <meta property="og:url" content="https://jonbach.dk/">
-<meta property="og:image" content="https://jonbach.dk/assets/brand/jonbach-brand-og-v2.jpg">
+<meta property="og:image" content="https://jonbach.dk/assets/brand/jonbach-brand-og-v3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,12 +25,12 @@
 <meta property="og:image:alt" content="Jon Bach — Reverse Engineering Reality. Det, vi skaber. Det, der former os.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jon Bach — Reverse Engineering Reality">
-<meta name="twitter:description" content="Det, vi skaber. Det, der former os. System Noir · Romaner · Satire · Non-fiktion.">
-<meta name="twitter:image" content="https://jonbach.dk/assets/brand/jonbach-brand-og-v2.jpg">
+<meta name="twitter:description" content="Det, vi skaber. Det, der former os.&#10;System Noir · Romaner · Satire · Non-fiktion.">
+<meta name="twitter:image" content="https://jonbach.dk/assets/brand/jonbach-brand-og-v3.jpg">
 <meta name="twitter:image:alt" content="Jon Bach — Reverse Engineering Reality. Det, vi skaber. Det, der former os.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
@@ -126,6 +126,8 @@ a{color:inherit}
 /* both faces share one cap height: Bebas caps ≈ .70em, Cormorant caps ≈ .63em */
 .s-name.grot{font-family:var(--grot);font-weight:400;font-size:calc(var(--fs-title) * .9);letter-spacing:.04em;text-transform:uppercase}
 .s-name.serif{font-family:var(--serif);letter-spacing:.02em;text-transform:uppercase}
+.s-name.sans{font-family:var(--sans);font-weight:700;font-size:calc(var(--fs-title) * .9);letter-spacing:.01em;text-transform:uppercase}
+.s-acc{color:var(--accent-t)}
 .s-sub{font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.3;color:var(--muted);margin-top:.7rem}
 .s-side{display:flex;flex-direction:column;gap:1.4rem;margin-top:1.3rem}
 .s-blurb{font-size:var(--fs-body);line-height:1.7;color:var(--muted)}
@@ -135,6 +137,8 @@ a{color:inherit}
 .s-prog b{display:block;color:var(--ivory);font-weight:400;font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;margin-bottom:.15rem}
 .s-status{color:var(--muted);display:flex;align-items:center;gap:.7rem}
 .s-status::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent2,var(--accent))}
+.s-link{align-self:flex-start;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:.3rem;transition:color .2s,border-color .2s}
+.s-link:hover,.s-link:focus-visible{color:var(--ivory);border-color:var(--ivory)}
 
 /* Modul A: flere bøger — fast 5-kolonne hylde, alle forsider lige store */
 .shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem);align-content:start}
@@ -246,7 +250,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
     <div class="wrap">
       <div class="brandnav caps" id="brandnav" role="group" aria-label="Vis univers"></div>
       <div id="series"></div>
-      <noscript><p class="caps" style="color:var(--muted);padding:2rem 0">Serierne kræver JavaScript. System Noir: Familien Kjær · Menneskearkitekten · De Ensomme. Romaner: Oliver fra Lyngby · Anders. Satire: How the Fuck. Non-fiktion: The Choice Trilogy.</p></noscript>
+      <noscript><p class="caps" style="color:var(--muted);padding:2rem 0">Serierne kræver JavaScript. System Noir: Familien Kjær · Menneskearkitekten · De Ensomme. Romaner: Oliver fra Lyngby · Anders. Satire: How the Fuck. Non-fiktion: The Choice Trilogy · The Engines Behind · Påvirket.</p></noscript>
     </div>
   </section>
 </main>
@@ -284,7 +288,10 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
    SERIES
      brand   : id fra BRANDS
      name, display (valgfri, blød orddeling ­), sub, blurb, genre, range
-     face    : 'grot' (smal grotesk) | 'serif'    — seriens egen titeltypografi
+     face    : 'grot' (smal grotesk) | 'serif' | 'sans' (kraftig sans)  — seriens egen titeltypografi
+     accent, accentText : valgfri accent for ét værk. Udeladt = arver brandets. accentText SKAL give mindst 4,5:1 mod #0c0c0c og #141414
+     titleAccent : valgfri; de afsluttende bogstaver af titlen der farves med værkets accentText (kun hvis det er et suffiks af titlen)
+     link    : valgfri {url, label} — diskret eksternt link under statuslinjen (åbner i samme fane)
      status  : {manuscript, cover, release} — udeladte felter vises ikke
                  manuscript: 'ide' | 'udvikling' | 'udkast' | 'faerdigt'
                  cover     : 'koncept' | 'endelig'
@@ -308,7 +315,7 @@ const BRAND = {
   name:'Jon Bach',
   descriptor:'Reverse Engineering Reality',
   statement:'Det, vi skaber. Det, der former os.',
-  assets:{ master:'assets/brand/jonbach-brand-v2.jpg', og:'assets/brand/jonbach-brand-og-v2.jpg', square:'assets/brand/jonbach-brand-square-v2.jpg' }
+  assets:{ master:'assets/brand/jonbach-brand-v2.jpg', og:'assets/brand/jonbach-brand-og-v3.jpg', square:'assets/brand/jonbach-brand-square-v2.jpg' }
 };
 document.querySelectorAll('[data-brand="descriptor"]').forEach(e => { e.textContent = BRAND.descriptor; });
 
@@ -372,7 +379,21 @@ const SERIES = [
       {n:'I',   title:'The Field',   text:['Arv, ejerskab og ulige muligheder.','Fortidens fordeling former fremtidens vindere.','Hvem får retten til at bygge videre?'], cover:'the-field.jpg',   alt:'The Field — Who Gets to Inherit the Future? Egetræ og gård på en pløjet mark i solnedgang, en lysende DNA-streng på himlen'},
       {n:'II',  title:'The Switch',  text:['Teknologi, afhængighed og kontrol.','Adgang erstatter ejerskab, og bekvemmelighed skaber magt.','Frihed kræver muligheden for at vælge fra.'], cover:'the-switch.jpg',  alt:'The Switch — How to Stay Free in a World You Have to Rent. Gylden tænd/sluk-knap med printbane-linjer på mørk baggrund'},
       {n:'III', title:'The Rebuild', text:['Institutioner, handlekraft og fælles løsninger.','Fra koncentreret magt til reel valgfrihed.','Fremtiden skal kunne formes af flere.'], cover:'the-rebuild.jpg', alt:'The Rebuild — How We Make Choice Possible Again. En hånd bærer en lysende gylden bygning foran en mørk skyline'}
-    ]}
+    ]},
+  { id:'the-engines-behind', brand:'non-fiktion', name:'The Engines Behind', genre:'Trilogi', face:'serif',
+    blurb:'', status:{cover:'koncept'}, range:'Bind I–III',
+    link:{ url:'https://theenginesbehind.com/', label:'Udforsk The Engines Behind' },
+    progression:[['Fragility','Hvorfor producerer styrken sin egen svaghed?'],['The Trace','Hvordan bygger vi os til uafhængighed?'],['Exit','Hvem vogter porten?']],
+    books:[
+      {n:'I',   title:'Fragility',  text:['Effektivitet, afhængighed og sårbarhed.'], cover:'engines-fragility.jpg', alt:'Fragility — første bind af The Engines Behind'},
+      {n:'II',  title:'The Trace',  text:['Læring, koordination og kapabilitet.'],    cover:'engines-trace.jpg',     alt:'The Trace — andet bind af The Engines Behind'},
+      {n:'III', title:'Exit',       text:['Ejerskab, magt og handlefrihed.'],         cover:'engines-exit.jpg',      alt:'Exit — tredje bind af The Engines Behind'}
+    ]},
+  { id:'paavirket', brand:'non-fiktion', name:'Påvirket', face:'sans', titleAccent:'et', accent:'#A99BDF', accentText:'#A99BDF',
+    sub:'Rus. Mennesker. Mekanismer.',
+    blurb:'Når belønning bliver til afhængighed. Når små beslutninger får store konsekvenser. Når mennesket mister kontrollen over egne valg. Bogen undersøger de menneskelige mekanismer bag afhængighed, påvirkning og selvbestemmelse.',
+    status:{manuscript:'udvikling'},
+    books:[ {n:'', title:'Påvirket', cover:'paavirket.jpg', ratio:'408 / 579', alt:'PÅVIRKET — Rus. Mennesker. Mekanismer. Kraftig sans-titel, PÅVIRK i elfenben og ET i lilla'} ]}
 ];
 /* ═══════════════════════ slut på data ═══════════════════════ */
 
@@ -384,6 +405,7 @@ const shown = o => o.visible !== false;
 /* ── brand ── */
 const NEUTRAL = { id:'ovrige', name:'Øvrige', kind:'fiktion', identity:[], accent:'#DED9CA', accentText:'#DED9CA' };
 const brandOf = id => BRANDS.find(b => b.id === id) || NEUTRAL;
+const seriesVars = s => (s.accent || s.accentText) ? `${s.accent ? `--accent:${s.accent};` : ''}${(s.accentText || s.accent) ? `--accent-t:${s.accentText || s.accent};` : ''}` : '';
 const brandVars = b => `--accent:${b.accent};--accent-t:${b.accentText}${b.accent2 ? `;--accent2:${b.accent2}` : ''}`;
 
 /* ── StatusLabel: tre felter → én menneskelig linje ── */
@@ -428,16 +450,21 @@ function CollectionSection(s, books){
   } else {
     shelf = `<div class="shelf">${books.map(b => BookCard(s, b, s.books.indexOf(b), false)).join('')}</div>`;
   }
+  const shownName = s.display || s.name, ta = s.titleAccent, hasTA = ta && shownName.toLowerCase().endsWith(ta.toLowerCase()) && ta.length < shownName.length;
+  const nameHTML = hasTA ? `${esc(shownName.slice(0, shownName.length - ta.length))}<span class="s-acc">${esc(shownName.slice(shownName.length - ta.length))}</span>` : esc(shownName);
+  const face = ['grot','serif','sans'].includes(s.face) ? s.face : 'serif';
+  const sv = seriesVars(s);
   return `
-  <article class="series ${single ? 'mod-b' : 'mod-a'} reveal" id="${esc(s.id)}">
+  <article class="series ${single ? 'mod-b' : 'mod-a'} reveal" id="${esc(s.id)}"${sv ? ` style="${esc(sv)}"` : ''}>
     <div class="s-head">
       ${tags.length ? `<div class="s-tags caps">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
-      <h3 class="s-name ${s.face === 'grot' ? 'grot' : 'serif'}">${esc(s.display || s.name)}</h3>
+      <h3 class="s-name ${face}">${nameHTML}</h3>
       ${s.sub ? `<p class="s-sub">${esc(s.sub)}</p>` : ''}
       <div class="s-side">
         ${s.blurb ? `<p class="s-blurb">${esc(s.blurb).replace(/\.\s+/g, '.<br>')}</p>` : ''}
         ${s.progression ? `<ol class="s-prog">${s.progression.map(([t,q],k) => `<li><span class="n">${k+1}</span><span><b>${esc(t)}</b>${esc(q)}</span></li>`).join('')}</ol>` : ''}
         ${status ? `<p class="s-status caps">${esc(status)}</p>` : ''}
+        ${s.link && s.link.url ? `<a class="s-link caps" href="${esc(s.link.url)}" rel="noopener">${esc(s.link.label || s.link.url)} →</a>` : ''}
       </div>
     </div>
     ${shelf}
@@ -501,7 +528,7 @@ matchMedia('(min-width:821px)').addEventListener('change', e => { if(e.matches) 
 const lb = $('#lb'); let cur = {s:null, list:[], i:0}, opener = null;
 function showLB(){
   const b = cur.list[cur.i], s = SERIES.find(x => x.id === cur.s);
-  lb.style.cssText = brandVars(brandOf(s.brand));
+  lb.style.cssText = brandVars(brandOf(s.brand)) + ';' + seriesVars(s);
   $('#lbimg').src = COVERS + b.cover; $('#lbimg').alt = b.alt || b.title || '';
   $('#lbcap').innerHTML = [ `<b>${esc(b.title)}</b>`, s.name !== b.title ? esc(s.name) : '', esc(b.n) ].filter(Boolean).join(' · ');
   $('#lbtext').innerHTML = (b.text || []).map(t => `<p>${esc(t)}</p>`).join('');
