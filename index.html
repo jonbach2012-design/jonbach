@@ -3,246 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jon Bach — Reverse Engineering Reality</title>
+<title>Jon Bach — Forfatter &amp; SystemTænker</title>
 <meta name="description" content="Det, vi skaber. Det, der former os. System Noir · Romaner · Satire · Non-fiktion.">
 <link rel="canonical" href="https://jonbach.dk/">
-<!-- Social sharing. Skal afspejle BRAND i scriptet (descriptor + billeder). Billedfilerne har versionsnummer i navnet for at omgå preview-cache: skift versionsnummer (v3 → v4) ved ny grafik. -->
+<!-- Social sharing. Skal afspejle BRAND i assets/js/data.js (descriptor + billeder). Billedfilerne har versionsnummer i navnet for at omgå preview-cache: skift versionsnummer (v4 → v5) ved ny grafik. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jon Bach">
 <meta property="og:locale" content="da_DK">
-<meta property="og:title" content="Jon Bach — Reverse Engineering Reality">
+<meta property="og:title" content="Jon Bach — Forfatter &amp; SystemTænker">
 <meta property="og:description" content="Det, vi skaber. Det, der former os.&#10;System Noir · Romaner · Satire · Non-fiktion.">
 <meta property="og:url" content="https://jonbach.dk/">
-<meta property="og:image" content="https://jonbach.dk/assets/brand/jonbach-brand-og-v3.jpg">
+<meta property="og:image" content="https://jonbach.dk/assets/brand/jonbach-brand-og-v4.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jon Bach — Reverse Engineering Reality. Det, vi skaber. Det, der former os.">
-<meta property="og:image" content="https://jonbach.dk/assets/brand/jonbach-brand-square-v2.jpg">
+<meta property="og:image:alt" content="Jon Bach — Forfatter &amp; SystemTænker. Det, vi skaber. Det, der former os.">
+<meta property="og:image" content="https://jonbach.dk/assets/brand/jonbach-brand-square-v3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Jon Bach — Reverse Engineering Reality. Det, vi skaber. Det, der former os.">
+<meta property="og:image:alt" content="Jon Bach — Forfatter &amp; SystemTænker. Det, vi skaber. Det, der former os.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jon Bach — Reverse Engineering Reality">
+<meta name="twitter:title" content="Jon Bach — Forfatter &amp; SystemTænker">
 <meta name="twitter:description" content="Det, vi skaber. Det, der former os.&#10;System Noir · Romaner · Satire · Non-fiktion.">
-<meta name="twitter:image" content="https://jonbach.dk/assets/brand/jonbach-brand-og-v3.jpg">
-<meta name="twitter:image:alt" content="Jon Bach — Reverse Engineering Reality. Det, vi skaber. Det, der former os.">
+<meta name="twitter:image" content="https://jonbach.dk/assets/brand/jonbach-brand-og-v4.jpg">
+<meta name="twitter:image:alt" content="Jon Bach — Forfatter &amp; SystemTænker. Det, vi skaber. Det, der former os.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
-/* ── TOKENS ──
-   Fælles grundfarver her. Brandfarver (accent / accent-t) ligger ét sted: BRANDS i scriptet,
-   og sættes som CSS-variabler på det element de gælder for.
-   --accent   = grafik (streger, prikker). Mindst 3:1 mod baggrunden.
-   --accent-t = tekst.                      Mindst 4,5:1 mod både --bg og --bg2.            */
-:root{
-  --bg:#0c0c0c;
-  --bg2:#141414;
-  --ivory:#ded9ca;
-  --muted:#a6a6a6;
-  --rule:#262626;
-  --accent:#ded9ca;
-  --accent-t:#ded9ca;
-  --gut:clamp(1.25rem,4vw,3rem);
-  --head:60px;
-  --fs-label:.7rem;
-  --ls-label:.22em;
-  --fs-title:clamp(1.75rem,3.2vw,2.4rem);
-  --fs-body:.92rem;
-  --serif:'Cormorant Garamond','Times New Roman',serif;
-  --grot:'Bebas Neue','Arial Narrow',Impact,sans-serif;
-  --sans:'IBM Plex Sans',system-ui,sans-serif;
-}
-
-html{scroll-behavior:smooth;scroll-padding-top:var(--head);overflow-x:hidden}
-body{background:var(--bg);color:var(--ivory);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
-.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gut)}
-.caps{font-family:var(--sans);font-weight:400;font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;line-height:1.5}
-
-/* ── HEADER ── */
-.top{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:300;background:var(--bg);border-bottom:1px solid var(--rule)}
-.top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
-.mark{display:flex;flex-direction:column;gap:.4rem;text-decoration:none;line-height:1;padding-left:.1em}
-.mark-name{font-family:var(--serif);font-weight:500;font-size:1.05rem;letter-spacing:.42em;text-transform:uppercase}
-.mark-sub{font-family:var(--sans);font-weight:400;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
-.nav{display:flex;gap:2.2rem;list-style:none}
-.nav a{color:var(--muted);text-decoration:none;transition:color .2s}
-.nav a:hover{color:var(--ivory)}
-.burger{display:none;width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;position:relative}
-.burger span{position:absolute;left:11px;right:11px;height:1.5px;background:var(--ivory);transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .2s}
-.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
-.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.burger.open span:nth-child(2){opacity:0}
-.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-
-/* fullscreen drawer: solid background, sits under the header */
-.drawer{position:fixed;inset:0;z-index:250;background:var(--bg);display:flex;flex-direction:column;padding:calc(var(--head) + 2rem) var(--gut) 2.5rem;transform:translateX(100%);visibility:hidden;transition:transform .4s cubic-bezier(.4,0,.2,1),visibility 0s .4s}
-.drawer.open{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.4,0,.2,1),visibility 0s}
-.drawer a{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2.2rem,10vw,3.4rem);line-height:1.1;text-decoration:none;padding:1rem 0;border-bottom:1px solid var(--rule)}
-.drawer a:hover{color:var(--muted)}
-
-/* ── AUTHOR HERO ── */
-.hero{padding-top:var(--head)}
-.hero-copy{padding-block:clamp(2.2rem,6vh,3.6rem) clamp(1.2rem,3vh,2rem)}
-.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,6.6vw,5.2rem);line-height:1.04;letter-spacing:-.005em}
-.hero h1 span,.hero h1 em{display:block}
-.hero h1 em{font-style:italic;font-weight:400}
-
-/* ── BRAND NAVIGATION (= filter) ── */
-.brandnav{display:flex;border:1px solid var(--rule);width:max-content;max-width:100%;margin-bottom:clamp(1.6rem,3vw,2.6rem)}
-.brandnav button{background:none;border:0;border-right:1px solid var(--rule);color:var(--muted);padding:.85rem 1.2rem;cursor:pointer;font:inherit;transition:color .2s,background .2s}
-.brandnav button:last-child{border-right:0}
-.brandnav button:hover{color:var(--ivory)}
-.brandnav button[aria-pressed="true"]{color:var(--ivory);background:var(--bg2);box-shadow:inset 0 -2px 0 var(--accent)}
-.brandnav b{font-weight:400;color:var(--accent-t);margin-left:.55em}
-
-/* ── BRAND HEADER (kompakt) ── */
-#series{isolation:isolate}
-.brand[hidden]{display:none}
-.brand-head{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.6rem;padding-top:clamp(1.8rem,3vw,2.6rem)}
-.brand-head::before{content:'';position:absolute;z-index:-1;top:0;left:50%;width:100vw;transform:translateX(-50%);border-top:1px solid var(--rule)}
-.brand-name{display:flex;align-items:center;gap:1rem;color:var(--accent-t)}
-.brand-name::before{content:'';width:2.6rem;height:1px;background:var(--accent)}
-.brand-id{color:var(--muted)}
-.brand-statement{flex-basis:100%;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.25rem;line-height:1.3;color:var(--ivory)}
-
-/* ── COLLECTION SECTION (Modul A + B) ── */
-.series{position:relative;display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(1.6rem,4vw,4.5rem);padding-block:clamp(2.2rem,4vw,3.4rem)}
-.series>*{min-width:0}
-.series,.brand-head{overflow-wrap:anywhere}
-/* full-bleed band: hairline between series, tinted background on every second visible one */
-.series::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);border-top:1px solid var(--rule)}
-.brand-head + .series::before{border-top-color:transparent}
-.series.alt::before{background:var(--bg2);border-bottom:1px solid var(--rule)}
-.s-tags{display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:var(--accent-t);margin-bottom:1rem}
-.s-name{font-weight:500;line-height:1.02;color:var(--ivory);overflow-wrap:anywhere;font-size:var(--fs-title)}
-/* both faces share one cap height: Bebas caps ≈ .70em, Cormorant caps ≈ .63em */
-.s-name.grot{font-family:var(--grot);font-weight:400;font-size:calc(var(--fs-title) * .9);letter-spacing:.04em;text-transform:uppercase}
-.s-name.serif{font-family:var(--serif);letter-spacing:.02em;text-transform:uppercase}
-.s-name.sans{font-family:var(--sans);font-weight:700;font-size:calc(var(--fs-title) * .9);letter-spacing:.01em;text-transform:uppercase}
-.s-acc{color:var(--accent-t)}
-.s-sub{font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.3;color:var(--muted);margin-top:.7rem}
-.s-side{display:flex;flex-direction:column;gap:1.4rem;margin-top:1.3rem}
-.s-blurb{font-size:var(--fs-body);line-height:1.7;color:var(--muted)}
-.s-prog{list-style:none;display:flex;flex-direction:column;gap:.9rem}
-.s-prog li{display:grid;grid-template-columns:1.2rem 1fr;gap:.6rem;font-size:var(--fs-body);line-height:1.5;color:var(--muted)}
-.s-prog .n{color:var(--accent-t);font-size:var(--fs-label);letter-spacing:var(--ls-label);padding-top:.25rem}
-.s-prog b{display:block;color:var(--ivory);font-weight:400;font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;margin-bottom:.15rem}
-.s-status{color:var(--muted);display:flex;align-items:center;gap:.7rem}
-.s-status::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent2,var(--accent))}
-.s-link{align-self:flex-start;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:.3rem;transition:color .2s,border-color .2s}
-.s-link:hover,.s-link:focus-visible{color:var(--ivory);border-color:var(--ivory)}
-
-/* Modul A: flere bøger — fast 5-kolonne hylde, alle forsider lige store */
-.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem);align-content:start}
-/* Modul B: én bog — større forside + evt. detaljer ved siden af */
-.shelf.single{grid-template-columns:minmax(0,300px) minmax(0,46ch);gap:clamp(1.4rem,3vw,2.6rem)}
-.detail{display:flex;flex-direction:column;gap:.9rem;padding-top:.2rem}
-.d-title{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1}
-.d-text{display:flex;flex-direction:column;gap:.5rem;font-size:var(--fs-body);line-height:1.65;color:var(--muted)}
-
-/* BookCard — samme komponent i A og B */
-.book{display:flex;flex-direction:column;gap:.75rem;min-width:0}
-.cover{display:block;width:100%;aspect-ratio:2/3;overflow:hidden;background:var(--bg2);border:0;padding:0;position:relative;color:inherit;box-shadow:0 22px 40px -26px #000}
-button.cover{cursor:zoom-in}
-.cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-button.cover:hover img{transform:scale(1.035)}
-button.cover::after{content:'';position:absolute;inset:auto 0 0 0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s}
-button.cover:hover::after,button.cover:focus-visible::after{transform:scaleX(1)}
-.cap .n,.cap .t{overflow-wrap:normal}
-.cap{display:grid;grid-template-columns:minmax(2.4em,auto) 1fr;gap:.5rem;align-items:baseline;color:var(--muted);font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;font-weight:400;line-height:1.5}
-.cap .n{color:var(--accent-t)}
-.cap .t{color:var(--ivory)}
-
-/* typographic card: mirrors the cover template (title top, series+bind under, author bottom) — no invented artwork */
-.cover.ph{container-type:inline-size;background:linear-gradient(180deg,#171717,#0e0e0e);border:1px solid var(--rule);box-shadow:none;cursor:default}
-/* cqw must be resolved on a child of the container, not on the container itself */
-.ph-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12cqw 8cqw 9cqw}
-.cover.ph::before{content:'';position:absolute;inset:0 0 auto 0;height:2px;background:var(--accent)}
-.ph-title{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.04em;font-size:8cqw;line-height:1.15;overflow-wrap:anywhere}
-.ph-series{margin-top:4cqw;font-size:3.6cqw;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);line-height:1.6}
-.ph-soon{margin:auto 0;font-family:var(--serif);font-style:italic;font-size:6.4cqw;color:var(--muted)}
-.ph-by{font-family:var(--serif);font-weight:500;font-size:5.6cqw;letter-spacing:.5em;padding-left:.5em;text-transform:uppercase}
-
-/* ── FOOTER ── */
-footer{margin-top:3rem;border-top:1px solid var(--rule);padding-block:3.5rem 3rem}
-footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-items:end}
-.f-name{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:.42em;text-transform:uppercase}
-.f-links{display:flex;flex-direction:column;gap:.9rem;align-items:flex-end}
-.f-links a{text-decoration:none;color:var(--ivory);border-bottom:1px solid var(--rule);padding-bottom:.35rem;transition:border-color .2s,color .2s}
-.f-links a:hover{border-color:var(--ivory);color:#fff}
-.f-note{grid-column:1/-1;color:var(--muted);font-size:.74rem;line-height:1.7;font-weight:300;max-width:60ch}
-
-/* ── LIGHTBOX ── */
-.lb{position:fixed;inset:0;z-index:400;background:rgba(6,6,7,.97);display:none;flex-direction:column;align-items:center;justify-content:center;padding:4.5rem 1rem 1.5rem}
-.lb.open{display:flex}
-.lb img{max-width:min(92vw,720px);max-height:min(76vh,calc(100svh - 15rem));width:auto;height:auto;object-fit:contain;box-shadow:0 30px 80px -30px #000}
-.lb-cap{margin-top:1.2rem;text-align:center;color:var(--muted)}
-.lb-cap b{color:var(--ivory);font-weight:400}
-.lb-text{margin-top:.9rem;max-width:46ch;text-align:center;color:var(--muted);font-size:var(--fs-body);line-height:1.6}
-.lb-text:empty{display:none}
-.lb button{position:absolute;background:none;border:0;color:var(--ivory);cursor:pointer;font:inherit;width:48px;height:48px;font-size:1.6rem;line-height:1}
-.lb .x{top:.8rem;right:.8rem}
-.lb .p,.lb .nx{top:50%;transform:translateY(-50%)}
-.lb .p{left:.4rem}.lb .nx{right:.4rem}
-.lb button:hover{color:var(--accent-t)}
-.lb button[hidden]{display:none}
-
-/* ── MOBILE ── */
-@media (max-width:820px){
-  .nav{display:none}
-  .burger{display:block}
-  .series{grid-template-columns:1fr;gap:1.6rem;padding-block:2.2rem}
-  /* Modul A: vandret skinne */
-  .shelf:not(.single){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.9rem;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none;padding-bottom:.4rem}
-  .shelf:not(.single)::-webkit-scrollbar{display:none}
-  .shelf:not(.single) .book{flex:0 0 min(58vw,230px);scroll-snap-align:start}
-  /* Modul B: forsiden stor, detaljer under */
-  .shelf.single{grid-template-columns:minmax(0,min(72vw,300px))}
-  .brandnav{width:100%;flex-wrap:wrap;border:0;gap:.5rem}
-  .brandnav button{flex:0 0 auto;border:1px solid var(--rule);padding-inline:1rem}
-  .brandnav button:last-child{border-right:1px solid var(--rule)}
-  footer .wrap{grid-template-columns:1fr}
-  .f-links{align-items:flex-start}
-  .lb .p,.lb .nx{top:auto;bottom:.8rem;transform:none}
-  .lb{padding-bottom:4.8rem}
-}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#top"><span class="mark-name">Jon Bach</span><span class="mark-sub" data-brand="descriptor">Reverse Engineering Reality</span></a>
+    <a class="mark" href="#top"><span class="mark-name">Jon Bach</span><span class="mark-sub" data-brand="descriptor">Forfatter &amp; SystemTænker</span></a>
     <ul class="nav caps">
-      <li><a href="#serier">Universer</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
-      <li><a href="/corporate/">Corporate</a></li>
+      <li><a href="/#serier" aria-current="page">Universer</a></li>
+      <li><a href="/tankerne-bag/">Tankerne bag</a></li>
+      <li><a href="/om/">Om</a></li>
     </ul>
     <button class="burger" id="burger" aria-label="Åbn menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <nav class="drawer" id="drawer" aria-label="Menu">
-  <a href="#serier">Universer</a>
-  <a href="#kontakt">Kontakt</a>
-  <a href="/corporate/">Corporate</a>
+  <a href="/#serier" aria-current="page">Universer</a>
+  <a href="/tankerne-bag/">Tankerne bag</a>
+  <a href="/om/">Om</a>
 </nav>
 
 <main id="top">
   <section class="hero">
     <div class="wrap hero-copy">
       <h1><span>Det, vi skaber.</span><em>Det, der former os.</em></h1>
+      <p class="hero-link caps"><a href="/tankerne-bag/">Tankerne bag forfatterskabet →</a></p>
     </div>
   </section>
 
@@ -260,305 +75,27 @@ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem 3rem;align-ite
     <div class="f-name">Jon Bach</div>
     <div class="f-links caps">
       <a href="mailto:jonbach2012@gmail.com">jonbach2012@gmail.com</a>
-      <a href="/corporate/">Corporate — procurement, compliance &amp; IT →</a>
+      <a href="https://www.linkedin.com/in/jonbach2012" rel="noopener">LinkedIn →</a>
     </div>
+    <p class="f-sig"><a href="https://theenginesbehind.com/" rel="noopener">Ejer du motoren?</a></p>
     <p class="f-note">Forsidemotiverne er koncepter og kan ændres inden udgivelse.</p>
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Forside i stort format">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bogpræsentation" aria-describedby="lbcap">
   <button class="x" id="lbx" aria-label="Luk">×</button>
   <button class="p" id="lbp" aria-label="Forrige">‹</button>
-  <img id="lbimg" alt="">
-  <div class="lb-cap caps" id="lbcap"></div>
-  <div class="lb-text" id="lbtext"></div>
+  <div class="lb-panel">
+    <img id="lbimg" alt="">
+    <div class="lb-cap caps" id="lbcap"></div>
+    <div class="lb-text" id="lbtext"></div>
+    <div class="lb-actions" id="lbactions"></div>
+  </div>
   <button class="nx" id="lbn" aria-label="Næste">›</button>
 </div>
 
-<script>
-/* ════════════════════════════════════════════════════════════
-   DATA — her tilføjes brands, serier og bøger. Layoutkode skal ikke røres.
-
-   BRANDS  (de fire litterære identiteter; rækkefølgen er visningsrækkefølgen)
-     id, name, kind ('fiktion'|'non-fiktion'), identity [tre ord], statement (valgfri),
-     accent      = grafik (streger, prikker)
-     accentText  = tekst. SKAL give mindst 4,5:1 mod #0c0c0c og #141414
-     accent2     = valgfri sekundær accent
-
-   SERIES
-     brand   : id fra BRANDS
-     name, display (valgfri, blød orddeling ­), sub, blurb, genre, range
-     face    : 'grot' (smal grotesk) | 'serif' | 'sans' (kraftig sans)  — seriens egen titeltypografi
-     accent, accentText : valgfri accent for ét værk. Udeladt = arver brandets. accentText SKAL give mindst 4,5:1 mod #0c0c0c og #141414
-     titleAccent : valgfri; de afsluttende bogstaver af titlen der farves med værkets accentText (kun hvis det er et suffiks af titlen)
-     link    : valgfri {url, label} — diskret eksternt link under statuslinjen (åbner i samme fane)
-     status  : {manuscript, cover, release} — udeladte felter vises ikke
-                 manuscript: 'ide' | 'udvikling' | 'udkast' | 'faerdigt'
-                 cover     : 'koncept' | 'endelig'
-                 release   : 'planlagt' | 'udgivet'
-               Sættes på serien; en bog kan overstyre enkelte felter med eget status-objekt.
-               Visningen afledes automatisk (laveste trin blandt de synlige bøger).
-     order   : valgfri sortering inden for brandet (ellers rækkefølgen i listen)
-     module  : valgfri 'A' = tving hylde-layoutet (Modul A) også ved én bog; ellers vælges automatisk
-     visible : false skjuler serien
-     progression : valgfri liste [[titel, spørgsmål], …]
-
-   BOOKS (i books)
-     n (bindnummer, romertal), title, theme (nøgleord), text [linjer = synopsis],
-     cover (filnavn i assets/covers/ — udelades der, vises et typografisk kort),
-     ratio (kun hvis forsiden ikke er 2:3), alt, wip (true = 'Arbejdstitel'), visible (false skjuler bogen)
-
-   Layout vælges automatisk: 1 synlig bog = Modul B (stor forside), flere = Modul A (hylde).
-   ════════════════════════════════════════════════════════════ */
-/* Moderbrand. Descriptoren sættes i headeren herfra (HTML'en har samme tekst som fallback).
-   Metadata i <head> er statisk (crawlere kører ikke JS) og skal afspejle disse værdier. */
-const BRAND = {
-  name:'Jon Bach',
-  descriptor:'Reverse Engineering Reality',
-  statement:'Det, vi skaber. Det, der former os.',
-  assets:{ master:'assets/brand/jonbach-brand-v2.jpg', og:'assets/brand/jonbach-brand-og-v3.jpg', square:'assets/brand/jonbach-brand-square-v2.jpg' }
-};
-document.querySelectorAll('[data-brand="descriptor"]').forEach(e => { e.textContent = BRAND.descriptor; });
-
-const BRANDS = [
-  { id:'system-noir', name:'System Noir', kind:'fiktion', identity:['Præcis','Uundgåelig','Nådesløs'],
-    statement:'Forbrydelsen er symptomet. Systemet er historien.',
-    accent:'#B73747', accentText:'#DE5B69' },
-  { id:'romaner', name:'Romaner', kind:'fiktion', identity:['Menneskelig','Reflekterende','Samfundsorienteret'],
-    accent:'#96A9B5', accentText:'#96A9B5' },
-  { id:'satire', name:'Satire', kind:'fiktion', identity:['Provokerende','Absurd','Respektløs'],
-    accent:'#00E0E5', accentText:'#00E0E5', accent2:'#ED3992' },
-  { id:'non-fiktion', name:'Non-fiktion', kind:'non-fiktion', identity:['Analytisk','Intellektuel','Visionær'],
-    accent:'#D4B16A', accentText:'#D4B16A' }
-];
-
-const SERIES = [
-  { id:'familien-kjaer', brand:'system-noir', name:'Familien Kjær', genre:'Krimi', face:'grot',
-    blurb:'Intim og psykologisk. Relationer og hverdagsmiljøer. Det skjulte i det almindelige.',
-    status:{cover:'koncept'}, range:'Bind I–IV',
-    books:[
-      {n:'I',  title:'Bundfaldet',  theme:'Usynlighed',   cover:'bundfaldet.jpg',  alt:'Mand og gul labrador på kanten af et gammelt grusgravslandskab ved solnedgang'},
-      {n:'II', title:'Vedbenden',   theme:'Afhængighed',  cover:'vedbenden.jpg',   alt:'Hvid villa overgroet af vedbend med afskallet puds'},
-      {n:'III',title:'Tarantellen', theme:'Indflydelse',  cover:'tarantellen.jpg', alt:'Tarantel i et glasterrarium bag et underskrevet gældsbrev'},
-      {n:'IV', title:'Høsten',      theme:'Moral · fællesskab', cover:'hosten.jpg', alt:'To mænd skåler i uklar æblemost foran en gammel æblepresse'}
-    ]},
-  { id:'menneskearkitekten', brand:'system-noir', name:'Menneskearkitekten', display:'Menneske­arkitekten', genre:'Krimi', face:'serif',
-    blurb:'Monumental og systemisk. Institutioner, magt og systemer. Mennesket underordnet systemet.',
-    status:{cover:'koncept'}, range:'Bind I–V',
-    books:[
-      {n:'I',  title:'Stutteriet',  theme:'Dressur',      cover:'stutteriet.jpg',   alt:'Mørk staldgang med redskaber og en fjern figur'},
-      {n:'II', title:'Kuren',       theme:'Behandling',   cover:'kuren.jpg',        alt:'Moderne institution i islandsk lavalandskab under nordlys'},
-      {n:'III',title:'Forædlingen', theme:'Formgivning',  cover:'foraedlingen.jpg', alt:'Kvindefigur klippet i en hæk foran en oplyst villa'},
-      {n:'IV', title:'Renselsen',   theme:'Legitimering', cover:'renselsen.jpg',    alt:'Tom talerstol under et banner foran en menneskemængde med lysende telefoner'},
-      {n:'V',  title:'Skabelsen',   theme:'Det unødvendige menneske', cover:'skabelsen.jpg', alt:'Svømmehal om natten med en grøn performance-skærm'}
-    ]},
-  { id:'de-ensomme', brand:'system-noir', name:'De Ensomme', genre:'Krimi', face:'serif', module:'A',
-    sub:'Absurd kriminalitet. Troværdige mennesker. Alvorlige konsekvenser.',
-    blurb:'Brutal og grænseoverskridende. Ensomhed, tilhørsforhold og organiseret kriminalitet. Mennesket som handelsvare.',
-    status:{manuscript:'faerdigt'}, range:'Bind I',
-    books:[ {n:'I', title:'Kyllingefangeren', theme:'Tilhørsforhold',
-      text:['Da fugleinfluenzaen rammer Nordjylland, ser kyllingefangeren René en forretningsmulighed. Men i mødet med international organiseret kriminalitet opdager han, at frihed har en pris.','En samfundskritisk kriminalroman om grådighed, ensomhed og behovet for at være nogen for nogen. Fortalt med nordjysk tørhed og kulsort humor.'],
-      cover:'de-ensomme-kyllingefangeren.jpg', alt:'Kyllingefangeren, De Ensomme bind I — en sammenkrøbet kylling i en lysstribe, skyggen af en mand bag den'} ]},
-  { id:'oliver', brand:'romaner', name:'Oliver fra Lyngby', sub:'Den Kognitive Gæld', genre:'Romantrilogi', face:'serif',
-    blurb:'', status:{manuscript:'udvikling'}, range:'Bind I–III',
-    books:[
-      {n:'I',   title:'Belønningen', cover:'oliver-belonningen.jpg', alt:'Belønningen, Oliver fra Lyngby bind I — mand set bagfra på en villavej i skumringen, oplyst kontor i vinduet'},
-      {n:'II',  title:'Tolerancen', cover:'oliver-tolerancen.jpg',  alt:'Tolerancen, Oliver fra Lyngby bind II — udmattet mand i en kontorstol bag glasvæg'},
-      {n:'III', title:'Kontrollen', cover:'oliver-kontrollen.jpg',  alt:'Kontrollen, Oliver fra Lyngby bind III — mand der sidder på en bådebro ved en sø i tusmørke'}
-    ]},
-  { id:'anders', brand:'romaner', name:'Anders', genre:'Roman', face:'serif',
-    blurb:'', status:{manuscript:'udvikling'}, range:'Del I–III',
-    books:[
-      {n:'I',   title:'Skrøbeligheden', cover:'anders-besvaerligt.jpg', alt:'Forside: Hvorfor er alt blevet så besværligt? — mand på en stige med en smart-pære og en manual'},
-      {n:'II',  title:'Sporet', cover:'anders-effektivt.jpg',   alt:'Forside: Hvorfor skal alt være så effektivt? — tomt kontor foran en industrirobot'},
-      {n:'III', title:'Exit', cover:'anders-noget.jpg',       alt:'Forside: Hvorfor gør de ikke bare noget? — tomt mødebord med en lærredsstol for bordenden'}
-    ]},
-  { id:'how-the-fuck', brand:'satire', name:'How the Fuck', sub:'En international satirerejse i magtens bizarre virkelighed', genre:'Satire · små fortællinger', face:'grot',
-    blurb:'Skarp og respektløs samfundssatire. Magt, tillid og institutionelt vanvid. Når virkeligheden overgår satiren. Om magt, tillid og kollektiv idioti.',
-    status:{manuscript:'udvikling'}, range:'',
-    books:[ {n:'', title:'How the Fuck', cover:'how-the-fuck.jpg', ratio:'977 / 1609', alt:'How the Fuck — en international satirerejse i magtens bizarre virkelighed. Skråtstillet cyan titel på sort baggrund'} ]},
-  { id:'the-choice-trilogy', brand:'non-fiktion', name:'The Choice Trilogy', genre:'Trilogi', face:'serif',
-    blurb:'', status:{cover:'koncept'}, range:'Bind I–III',
-    progression:[['The Field','Hvem arver mulighederne?'],['The Switch','Hvem kontrollerer vores valgmuligheder?'],['The Rebuild','Hvordan genskaber vi reel valgfrihed?']],
-    books:[
-      {n:'I',   title:'The Field',   text:['Arv, ejerskab og ulige muligheder.','Fortidens fordeling former fremtidens vindere.','Hvem får retten til at bygge videre?'], cover:'the-field.jpg',   alt:'The Field — Who Gets to Inherit the Future? Egetræ og gård på en pløjet mark i solnedgang, en lysende DNA-streng på himlen'},
-      {n:'II',  title:'The Switch',  text:['Teknologi, afhængighed og kontrol.','Adgang erstatter ejerskab, og bekvemmelighed skaber magt.','Frihed kræver muligheden for at vælge fra.'], cover:'the-switch.jpg',  alt:'The Switch — How to Stay Free in a World You Have to Rent. Gylden tænd/sluk-knap med printbane-linjer på mørk baggrund'},
-      {n:'III', title:'The Rebuild', text:['Institutioner, handlekraft og fælles løsninger.','Fra koncentreret magt til reel valgfrihed.','Fremtiden skal kunne formes af flere.'], cover:'the-rebuild.jpg', alt:'The Rebuild — How We Make Choice Possible Again. En hånd bærer en lysende gylden bygning foran en mørk skyline'}
-    ]},
-  { id:'the-engines-behind', brand:'non-fiktion', name:'The Engines Behind', genre:'Trilogi', face:'serif',
-    blurb:'', status:{cover:'koncept'}, range:'Bind I–III',
-    link:{ url:'https://theenginesbehind.com/', label:'Udforsk The Engines Behind' },
-    progression:[['Fragility','Hvorfor producerer styrken sin egen svaghed?'],['The Trace','Hvordan bygger vi os til uafhængighed?'],['Exit','Hvem vogter porten?']],
-    books:[
-      {n:'I',   title:'Fragility',  text:['Effektivitet, afhængighed og sårbarhed.'], cover:'engines-fragility.jpg', alt:'Fragility — første bind af The Engines Behind'},
-      {n:'II',  title:'The Trace',  text:['Læring, koordination og kapabilitet.'],    cover:'engines-trace.jpg',     alt:'The Trace — andet bind af The Engines Behind'},
-      {n:'III', title:'Exit',       text:['Ejerskab, magt og handlefrihed.'],         cover:'engines-exit.jpg',      alt:'Exit — tredje bind af The Engines Behind'}
-    ]},
-  { id:'paavirket', brand:'non-fiktion', name:'Påvirket', face:'sans', titleAccent:'et', accent:'#A99BDF', accentText:'#A99BDF',
-    sub:'Rus. Mennesker. Mekanismer.',
-    blurb:'Når belønning bliver til afhængighed. Når små beslutninger får store konsekvenser. Når mennesket mister kontrollen over egne valg. Bogen undersøger de menneskelige mekanismer bag afhængighed, påvirkning og selvbestemmelse.',
-    status:{manuscript:'udvikling'},
-    books:[ {n:'', title:'Påvirket', cover:'paavirket.jpg', ratio:'408 / 579', alt:'PÅVIRKET — Rus. Mennesker. Mekanismer. Kraftig sans-titel, PÅVIRK i elfenben og ET i lilla'} ]}
-];
-/* ═══════════════════════ slut på data ═══════════════════════ */
-
-const COVERS = 'assets/covers/';
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const shown = o => o.visible !== false;
-
-/* ── brand ── */
-const NEUTRAL = { id:'ovrige', name:'Øvrige', kind:'fiktion', identity:[], accent:'#DED9CA', accentText:'#DED9CA' };
-const brandOf = id => BRANDS.find(b => b.id === id) || NEUTRAL;
-const seriesVars = s => (s.accent || s.accentText) ? `${s.accent ? `--accent:${s.accent};` : ''}${(s.accentText || s.accent) ? `--accent-t:${s.accentText || s.accent};` : ''}` : '';
-const brandVars = b => `--accent:${b.accent};--accent-t:${b.accentText}${b.accent2 ? `;--accent2:${b.accent2}` : ''}`;
-
-/* ── StatusLabel: tre felter → én menneskelig linje ── */
-const RANK = { manuscript:['ide','udvikling','udkast','faerdigt'], cover:['koncept','endelig'], release:['planlagt','udgivet'] };
-const LABEL = {
-  manuscript:{ ide:'Idé', udvikling:'Under udvikling', udkast:'Udkast', faerdigt:'Manuskript færdigt' },
-  cover:{ koncept:['Forsidekoncept','Forsidekoncepter'], endelig:['Endelig forside','Endelige forsider'] },
-  release:{ planlagt:'Planlagt udgivelse', udgivet:'Udgivet' }
-};
-function statusLabel(s, books){
-  const out = {};
-  for (const f in RANK){
-    const ranks = books.map(b => (b.status && b.status[f]) || (s.status && s.status[f])).filter(Boolean).map(v => RANK[f].indexOf(v)).filter(i => i >= 0);
-    if (ranks.length) out[f] = RANK[f][Math.min(...ranks)];
-  }
-  if (out.release === 'udgivet') return LABEL.release.udgivet;
-  const plural = books.length > 1 ? 1 : 0;
-  return [ out.release && LABEL.release[out.release], out.manuscript && LABEL.manuscript[out.manuscript], out.cover && LABEL.cover[out.cover][plural] ].filter(Boolean).join(' · ');
-}
-
-/* ── BookCard ── */
-function BookCard(s, b, i, withDetail){
-  const cap = b.theme || (!withDetail && b.text ? b.text[0] : '') || (b.wip ? 'Arbejdstitel' : '');
-  const figcap = (b.n || cap) ? `<figcaption class="cap"><span class="n">${esc(b.n)}</span><span class="t">${esc(cap)}</span></figcaption>` : '';
-  const ar = b.ratio ? ` style="aspect-ratio:${esc(b.ratio)}"` : '';
-  if (b.cover){
-    return `<figure class="book"><button class="cover"${ar} data-s="${esc(s.id)}" data-i="${i}" aria-label="Se forsiden til ${esc(b.title)} i stort format"><img src="${COVERS+esc(b.cover)}" alt="${esc(b.alt || b.title)}" loading="lazy" decoding="async"></button>${figcap}</figure>`;
-  }
-  const line = [s.name, b.n].filter(Boolean).join(' · ');
-  return `<figure class="book"><div class="cover ph" role="img" aria-label="${esc(b.title)} — forsidekoncept følger"><div class="ph-in"><div class="ph-title">${esc(b.title)}</div><div class="ph-series">${esc(line)}</div><div class="ph-soon">Forside følger</div><div class="ph-by">Jon Bach</div></div></div>${figcap}</figure>`;
-}
-
-/* ── CollectionSection: Modul B ved 1 synlig bog, ellers Modul A ── */
-function CollectionSection(s, books){
-  const single = books.length === 1 && s.module !== 'A';
-  const status = statusLabel(s, books);
-  const tags = [ s.brand && brandOf(s.brand).kind === 'fiktion' ? 'Fiktion' : '', s.genre, s.range ].filter(Boolean);
-  let shelf;
-  if (single){
-    const b = books[0], hasDetail = !!(b.text && b.text.length), showTitle = hasDetail && b.title && b.title !== s.name;
-    shelf = `<div class="shelf single">${BookCard(s, b, s.books.indexOf(b), hasDetail)}${hasDetail ? `<div class="detail">${showTitle ? `<h4 class="d-title">${esc(b.title)}</h4>` : ''}${b.text && b.text.length ? `<div class="d-text">${b.text.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}</div>` : ''}</div>`;
-  } else {
-    shelf = `<div class="shelf">${books.map(b => BookCard(s, b, s.books.indexOf(b), false)).join('')}</div>`;
-  }
-  const shownName = s.display || s.name, ta = s.titleAccent, hasTA = ta && shownName.toLowerCase().endsWith(ta.toLowerCase()) && ta.length < shownName.length;
-  const nameHTML = hasTA ? `${esc(shownName.slice(0, shownName.length - ta.length))}<span class="s-acc">${esc(shownName.slice(shownName.length - ta.length))}</span>` : esc(shownName);
-  const face = ['grot','serif','sans'].includes(s.face) ? s.face : 'serif';
-  const sv = seriesVars(s);
-  return `
-  <article class="series ${single ? 'mod-b' : 'mod-a'} reveal" id="${esc(s.id)}"${sv ? ` style="${esc(sv)}"` : ''}>
-    <div class="s-head">
-      ${tags.length ? `<div class="s-tags caps">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
-      <h3 class="s-name ${face}">${nameHTML}</h3>
-      ${s.sub ? `<p class="s-sub">${esc(s.sub)}</p>` : ''}
-      <div class="s-side">
-        ${s.blurb ? `<p class="s-blurb">${esc(s.blurb).replace(/\.\s+/g, '.<br>')}</p>` : ''}
-        ${s.progression ? `<ol class="s-prog">${s.progression.map(([t,q],k) => `<li><span class="n">${k+1}</span><span><b>${esc(t)}</b>${esc(q)}</span></li>`).join('')}</ol>` : ''}
-        ${status ? `<p class="s-status caps">${esc(status)}</p>` : ''}
-        ${s.link && s.link.url ? `<a class="s-link caps" href="${esc(s.link.url)}" rel="noopener">${esc(s.link.label || s.link.url)} →</a>` : ''}
-      </div>
-    </div>
-    ${shelf}
-  </article>`;
-}
-
-/* ── BrandHeader: kompakt — navn, identitetsord, evt. statement ── */
-const BrandHeader = b => `
-  <header class="brand-head">
-    <h2 class="brand-name caps">${esc(b.name)}</h2>
-    ${b.identity && b.identity.length ? `<p class="brand-id caps">${b.identity.map(esc).join(' · ')}</p>` : ''}
-    ${b.statement ? `<p class="brand-statement">${esc(b.statement)}</p>` : ''}
-  </header>`;
-
-/* ── byg siden: synlige serier (≥1 synlig bog), sorteret efter brand og order ── */
-const entries = SERIES
-  .map((s, idx) => ({ s, idx, books:(s.books || []).filter(shown) }))
-  .filter(e => shown(e.s) && e.books.length)
-  .sort((a, b) => {
-    const pos = e => { const i = BRANDS.indexOf(brandOf(e.s.brand)); return i < 0 ? BRANDS.length : i; };  /* ukendt brand sidst */
-    return (pos(a) - pos(b)) || ((a.s.order ?? a.idx) - (b.s.order ?? b.idx));
-  });
-const groups = [];
-entries.forEach(e => {
-  const b = brandOf(e.s.brand);
-  let g = groups.find(x => x.brand === b);
-  if (!g){ g = { brand:b, items:[] }; groups.push(g); }
-  g.items.push(e);
-});
-$('#series').innerHTML = groups.map(g => `
-  <section class="brand" data-brand="${esc(g.brand.id)}" style="${brandVars(g.brand)}" aria-label="${esc(g.brand.name)}">
-    ${BrandHeader(g.brand)}
-    ${g.items.map(e => CollectionSection(e.s, e.books)).join('')}
-  </section>`).join('');
-
-/* tint every second series — vekslen starter forfra under hver BrandHeader */
-document.querySelectorAll('.brand').forEach(br => br.querySelectorAll('.series').forEach((a, k) => a.classList.toggle('alt', k % 2 === 1)));
-
-/* ── BrandNavigation = filter: én mekanisme ── */
-const navItems = [ { id:'alle', name:'Alle', count:entries.length, brand:{ accent:'#DED9CA', accentText:'#DED9CA' } } ]
-  .concat(groups.map(g => ({ id:g.brand.id, name:g.brand.name, count:g.items.length, brand:g.brand })));
-$('#brandnav').innerHTML = navItems.map((n,i) => `<button type="button" data-b="${esc(n.id)}" style="${brandVars(n.brand)}" aria-pressed="${i===0}">${esc(n.name)}<b>${n.count}</b></button>`).join('');
-$('#brandnav').addEventListener('click', e => {
-  const btn = e.target.closest('button'); if(!btn) return;
-  document.querySelectorAll('#brandnav button').forEach(x => x.setAttribute('aria-pressed', x === btn));
-  document.querySelectorAll('.brand').forEach(s => s.hidden = !(btn.dataset.b === 'alle' || s.dataset.brand === btn.dataset.b));
-});
-
-/* burger */
-const burger = $('#burger'), drawer = $('#drawer');
-function setMenu(open){
-  burger.classList.toggle('open', open); drawer.classList.toggle('open', open);
-  burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Luk menu' : 'Åbn menu');
-  document.body.style.overflow = open ? 'hidden' : '';
-}
-burger.addEventListener('click', () => setMenu(!drawer.classList.contains('open')));
-drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-matchMedia('(min-width:821px)').addEventListener('change', e => { if(e.matches) setMenu(false); });
-
-/* lightbox */
-const lb = $('#lb'); let cur = {s:null, list:[], i:0}, opener = null;
-function showLB(){
-  const b = cur.list[cur.i], s = SERIES.find(x => x.id === cur.s);
-  lb.style.cssText = brandVars(brandOf(s.brand)) + ';' + seriesVars(s);
-  $('#lbimg').src = COVERS + b.cover; $('#lbimg').alt = b.alt || b.title || '';
-  $('#lbcap').innerHTML = [ `<b>${esc(b.title)}</b>`, s.name !== b.title ? esc(s.name) : '', esc(b.n) ].filter(Boolean).join(' · ');
-  $('#lbtext').innerHTML = (b.text || []).map(t => `<p>${esc(t)}</p>`).join('');
-  $('#lbp').hidden = cur.i === 0; $('#lbn').hidden = cur.i === cur.list.length - 1;
-}
-function openLB(btn){
-  opener = btn; const s = SERIES.find(x => x.id === btn.dataset.s);
-  cur = {s:s.id, list:s.books.filter(b => b.cover && shown(b)), i:0};
-  cur.i = cur.list.indexOf(s.books[+btn.dataset.i]);
-  lb.classList.add('open'); document.body.style.overflow = 'hidden'; showLB(); $('#lbx').focus();
-}
-function closeLB(){ lb.classList.remove('open'); document.body.style.overflow = ''; opener && opener.focus(); }
-const step = d => { const n = cur.i + d; if(n >= 0 && n < cur.list.length){ cur.i = n; showLB(); } };
-$('#series').addEventListener('click', e => { const b = e.target.closest('button.cover'); if(b) openLB(b); });
-$('#lbx').addEventListener('click', closeLB);
-$('#lbp').addEventListener('click', () => step(-1)); $('#lbn').addEventListener('click', () => step(1));
-lb.addEventListener('click', e => { if(e.target === lb) closeLB(); });
-document.addEventListener('keydown', e => {
-  if(lb.classList.contains('open')){ if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1); }
-  else if(e.key==='Escape') setMenu(false);
-});
-
-/* reveal on scroll */
-const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.08});
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/catalog.js"></script>
 </body>
 </html>
