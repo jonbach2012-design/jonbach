@@ -111,49 +111,97 @@ document.querySelectorAll('.brand').forEach(br => br.querySelectorAll('.series')
 const navItems = [ { id:'alle', name:'Alle', count:entries.length, brand:{ accent:'#DED9CA', accentText:'#DED9CA' } } ]
   .concat(groups.map(g => ({ id:g.brand.id, name:g.brand.name, count:g.items.length, brand:g.brand })));
 $('#brandnav').innerHTML = navItems.map((n,i) => `<button type="button" data-b="${esc(n.id)}" style="${brandVars(n.brand)}" aria-pressed="${i===0}">${esc(n.name)}<b>${n.count}</b></button>`).join('');
-function setFilter(btn){
+/* ── kontekstfooter: valgt univers > aktivt genrefilter > default. Aldrig scroll. ── */
+const KLADDE = /[?&]kladde(?:[=&]|$)/.test(location.search);   /* ?kladde = vis foreløbige spørgsmål (gennemsyn) */
+const ctx = { series:null };
+const activeBrand = () => { const b = document.querySelector('#brandnav button[aria-pressed="true"]'); return b ? b.dataset.b : 'alle'; };
+function footerQuestion(){
+  if (ctx.series && FOOTER.series[ctx.series]) return FOOTER.series[ctx.series];
+  const b = activeBrand();
+  return (b !== 'alle' && FOOTER.brand[b]) || FOOTER.default;
+}
+const refreshFooter = () => setFooterQuestion(footerQuestion());
+
+/* filter: valg af genre/Alle nulstiller et tidligere universvalg */
+function setFilter(btn, keepSeries){
   document.querySelectorAll('#brandnav button').forEach(x => x.setAttribute('aria-pressed', x === btn));
   document.querySelectorAll('.brand').forEach(s => s.hidden = !(btn.dataset.b === 'alle' || s.dataset.brand === btn.dataset.b));
+  if (!keepSeries) ctx.series = null;
+  refreshFooter();
 }
+const allBtn = () => $('#brandnav button[data-b="alle"]');
 $('#brandnav').addEventListener('click', e => { const btn = e.target.closest('button'); if(btn) setFilter(btn); });
 
-/* direkte navigation til et univers/en serie (#u-non-fiktion, #oliver …): nulstil filteret hvis målet er skjult, og scroll derhen */
+/* direkte navigation:
+   #oplev          = Alle + første fiktionsunivers (System Noir)
+   #u-<brand>      = vælger det genrefilter (fx #u-non-fiktion = Forstå)
+   #<serie-id>     = det univers (åbner sektionen selv om et filter skjuler den) og sætter universkontekst
+   #serier         = kataloget; universkonteksten nulstilles */
 function goToHash(){
   let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch(e){}
-  const t = id && id !== 'serier' && id !== 'top' ? document.getElementById(id) : null;
-  if(!t || !t.closest('#series')) return;
-  if(t.closest('.brand[hidden]')) setFilter($('#brandnav button[data-b="alle"]'));
+  if (!id) return;
+  if (id === 'serier'){ ctx.series = null; refreshFooter(); return; }
+  if (id === 'oplev'){ setFilter(allBtn()); const t = document.getElementById('u-' + BRANDS[0].id); t && t.scrollIntoView(); return; }
+  const t = id !== 'top' ? document.getElementById(id) : null;
+  if (!t || !t.closest('#series')) return;
+  if (t.classList.contains('brand')){ const btn = $('#brandnav button[data-b="' + t.dataset.brand + '"]'); btn && setFilter(btn); }
+  else { if (t.closest('.brand[hidden]')) setFilter(allBtn(), true); ctx.series = t.id; refreshFooter(); }
   t.scrollIntoView();
 }
 window.addEventListener('hashchange', goToHash);
 goToHash();
 
-/* lightbox = bogdialog. Handlinger (synopsis, lyd, TEB) vises kun når bogen har reelt indhold i feltet */
-const lb = $('#lb'); let cur = {s:null, list:[], i:0}, opener = null;
+/* bogdialog (én fælles komponent). Handlinger vises kun når bogen har reelt, godkendt indhold i feltet.
+   Forsmag og synopsis åbner i samme dialog (læsevisning med »Tilbage«); positionen i dialogen huskes. */
+const lb = $('#lb'); let cur = {s:null, list:[], i:0}, opener = null, reading = null, savedTop = 0;
 const lines = v => (Array.isArray(v) ? v : v ? [v] : []).map(x => String(x ?? '').trim()).filter(Boolean);
 const paras = v => (Array.isArray(v) ? v : typeof v === 'string' ? v.split(/\n\s*\n/) : []).map(x => String(x ?? '').trim()).filter(Boolean);
 const safeFile = f => typeof f === 'string' && /^[\w][\w .()-]*\.(mp3|m4a|ogg|wav)$/i.test(f.trim());
 const safeHttps = u => typeof u === 'string' && /^https:\/\/[^\s"<>]+$/i.test(u.trim());
-function stopAudio(){ lb.querySelectorAll('audio').forEach(a => { a.pause(); a.removeAttribute('src'); a.load(); }); }
+function stopAudio(){
+  lb.querySelectorAll('audio').forEach(a => { a.pause(); a.removeAttribute('src'); a.load(); });
+  const bx = $('#lbau'); if (bx) bx.hidden = true;
+  const ab = $('#lbaubtn'); if (ab) ab.setAttribute('aria-expanded', 'false');
+}
+function leaveReading(silent){
+  if (!reading) return;
+  const kind = reading; reading = null;
+  lb.classList.remove('reading'); $('#lbread').hidden = true; $('#lbview').hidden = false; $('#lbread').innerHTML = '';
+  if (!silent){ lb.scrollTop = savedTop; const r = lb.querySelector('.lb-row[data-read="' + kind + '"]'); r && r.focus(); }
+}
+function enterReading(kind){
+  const b = cur.list[cur.i];
+  const body = kind === 'ex'
+    ? `<div class="lb-ex" role="region" aria-label="Forsmag: uddrag fra ${esc(b.title)}">${paras(b.excerpt).map(t => `<p>${esc(t)}</p>`).join('')}</div>`
+    : `<div class="lb-syn" role="region" aria-label="Synopsis: ${esc(b.title)}">${lines(b.synopsis).map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
+  savedTop = lb.scrollTop; reading = kind;
+  $('#lbread').innerHTML = `<button type="button" class="lb-back caps" id="lbback"><span aria-hidden="true">‹</span> Tilbage</button><h2 class="lb-read-h caps">${kind === 'ex' ? 'Forsmag' : 'Synopsis'} · ${esc(b.title)}</h2>${body}`;
+  lb.classList.add('reading'); $('#lbview').hidden = true; $('#lbread').hidden = false; lb.scrollTop = 0; $('#lbback').focus();
+}
 function showLB(){
-  stopAudio();
-  const b = cur.list[cur.i], s = SERIES.find(x => x.id === cur.s);
-  lb.style.cssText = brandVars(brandOf(s.brand)) + ';' + seriesVars(s);
+  stopAudio(); leaveReading(true); lb.classList.remove('zoomed'); $('#lbcov').setAttribute('aria-pressed', 'false');
+  const b = cur.list[cur.i], s = SERIES.find(x => x.id === cur.s), br = brandOf(s.brand);
+  lb.style.cssText = brandVars(br) + ';' + seriesVars(s);
   $('#lbimg').src = COVERS + b.cover; $('#lbimg').alt = b.alt || b.title || '';
-  $('#lbcap').innerHTML = [ `<b>${esc(b.title)}</b>`, s.name !== b.title ? esc(s.name) : '', esc(b.n) ].filter(Boolean).join(' · ');
+  const bind = b.n ? (/^Del/i.test(s.range || '') ? 'Del ' : 'Bind ') + b.n : '';
+  $('#lbcap').textContent = (s.name !== b.title ? [s.name, bind] : [br.name]).filter(Boolean).join(' · ');
+  $('#lbtitle').textContent = b.title;
   const hook = lines(b.hook).length ? lines(b.hook) : lines(b.text);
   $('#lbtext').innerHTML = hook.map(t => `<p>${esc(t)}</p>`).join('');
-  const mq = String(b.mechanismQuestion ?? '').trim(), mqHead = brandOf(s.brand).kind === 'non-fiktion' ? 'Det centrale spørgsmål' : 'Mekanismen bag fortællingen';
-  const syn = lines(b.synopsis), ex = paras(b.excerpt), au = safeFile(b.audioUrl) && b.audioDuration ? String(b.audioDuration) : '', teb = safeHttps(b.tebUrl) ? b.tebUrl.trim() : '';
+  const syn = (b.synopsisDraft && !KLADDE) ? [] : lines(b.synopsis), ex = paras(b.excerpt), au = safeFile(b.audioUrl) && b.audioDuration ? String(b.audioDuration) : '';
+  const row = (kind, label) => `<button type="button" class="lb-row" data-read="${kind}"><span>${label}</span><i aria-hidden="true">›</i></button>`;
   $('#lbactions').innerHTML =
-    (syn.length ? `<button type="button" class="lb-btn caps" id="lbsynbtn" aria-expanded="false" aria-controls="lbsyn" data-open="Læs synopsis" data-close="Skjul synopsis">Læs synopsis</button><div class="lb-syn" id="lbsyn" hidden>${syn.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : '') +
-    (ex.length ? `<button type="button" class="lb-btn caps" id="lbexbtn" aria-expanded="false" aria-controls="lbex" data-open="Læs en forsmag" data-close="Skjul forsmag">Læs en forsmag</button><div class="lb-ex" id="lbex" role="region" aria-label="Forsmag: uddrag fra ${esc(b.title)}" hidden>${ex.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : '') +
-    (au ? `<div class="lb-audio"><span class="caps">Lyt til essay · ${esc(au)}</span><audio controls preload="none" src="${esc(AUDIO + b.audioUrl.trim())}"></audio></div>` : '') +
-    /* mekanismen: spørgsmål (+ evt. TEB-link i samme blok) kommer sidst, efter forsmag/synopsis/lyd. Uden spørgsmål står et evt. TEB-link alene. */
-    (() => {
-      const link = teb ? `<a class="lb-teb caps" href="${esc(teb)}" rel="noopener">${esc(b.tebLabel || 'Udforsk mekanismen på TEB')} →</a>` : '';
-      return mq ? `<section class="lb-mech" aria-label="${esc(mqHead)}"><h3 class="lb-mech-h caps">${esc(mqHead)}</h3><p class="lb-mech-q">${esc(mq)}</p>${link}</section>` : link;
-    })();
+    (ex.length ? row('ex', 'Læs en forsmag') : '') +
+    (syn.length ? row('syn', 'Læs synopsis') : '') +
+    (au ? `<button type="button" class="lb-row" id="lbaubtn" aria-expanded="false" aria-controls="lbau"><span>Lyt til essay · ${esc(au)}</span><i aria-hidden="true">▶</i></button><div class="lb-audio" id="lbau" hidden><audio controls preload="none" data-src="${esc(AUDIO + b.audioUrl.trim())}"></audio></div>` : '');
+  /* TEB-passagen står altid sidst. Spørgsmålet er bogens eget og vises først i dialogen (ikke på katalogkort). Foreløbige spørgsmål kun med ?kladde. */
+  const mq = String(b.mechanismQuestion ?? '').trim(), showQ = mq && (!b.mechanismDraft || KLADDE);
+  const head = br.id === 'satire' ? 'Mekanismen bag satiren' : br.kind === 'non-fiktion' ? 'Det centrale spørgsmål' : 'Mekanismen bag fortællingen';
+  const href = safeHttps(b.tebUrl) ? b.tebUrl.trim() : FOOTER.tebUrl;
+  const link = `<a class="lb-teb caps" href="${esc(href)}" rel="noopener">${esc(b.tebLabel || 'THE ENGINES BEHIND')} ↗</a>`;
+  $('#lbmech').innerHTML = showQ
+    ? `<section class="lb-mech" aria-labelledby="lbmh"><h3 class="lb-mech-h caps" id="lbmh">${esc(head)}</h3><p class="lb-mech-q">${esc(mq)}</p>${link}${b.mechanismDraft ? '<p class="lb-draft caps">Kladde — ikke godkendt til offentliggørelse</p>' : ''}</section>`
+    : (safeHttps(b.tebUrl) ? `<section class="lb-mech">${link}</section>` : '');
   lb.scrollTop = 0;
   $('#lbp').hidden = cur.i === 0; $('#lbn').hidden = cur.i === cur.list.length - 1;
 }
@@ -161,17 +209,28 @@ function openLB(btn){
   opener = btn; const s = SERIES.find(x => x.id === btn.dataset.s);
   cur = {s:s.id, list:s.books.filter(b => b.cover && shown(b)), i:0};
   cur.i = cur.list.indexOf(s.books[+btn.dataset.i]);
-  lb.classList.add('open'); document.body.style.overflow = 'hidden'; showLB(); $('#lbx').focus();
+  lb.classList.add('open'); document.body.style.overflow = 'hidden'; setFooterVisible(false); showLB(); $('#lbx').focus();
 }
-function closeLB(){ stopAudio(); lb.classList.remove('open'); document.body.style.overflow = ''; opener && opener.focus(); }
+function closeLB(){
+  stopAudio(); leaveReading(true); lb.classList.remove('open', 'zoomed'); document.body.style.overflow = '';
+  setFooterVisible(true); refreshFooter(); opener && opener.focus();
+}
 const step = d => { const n = cur.i + d; if(n >= 0 && n < cur.list.length){ cur.i = n; showLB(); } };
 $('#series').addEventListener('click', e => { const b = e.target.closest('button.cover'); if(b) openLB(b); });
 $('#lbx').addEventListener('click', closeLB);
 $('#lbp').addEventListener('click', () => step(-1)); $('#lbn').addEventListener('click', () => step(1));
 lb.addEventListener('click', e => {
-  if(e.target === lb || e.target.classList.contains('lb-panel')){ closeLB(); return; }
-  const sb = e.target.closest('.lb-btn[aria-controls]');
-  if(sb){ const box = document.getElementById(sb.getAttribute('aria-controls')), open = box.hidden; box.hidden = !open; sb.setAttribute('aria-expanded', open); sb.textContent = open ? sb.dataset.close : sb.dataset.open; if(open && box.id === 'lbex') box.scrollIntoView({block:'start'}); }
+  if (e.target === lb || e.target.classList.contains('lb-panel')){ closeLB(); return; }
+  if (e.target.closest('#lbback')){ leaveReading(false); return; }
+  const cov = e.target.closest('#lbcov');
+  if (cov){ const z = lb.classList.toggle('zoomed'); cov.setAttribute('aria-pressed', z); return; }
+  const rb = e.target.closest('.lb-row[data-read]'); if (rb){ enterReading(rb.dataset.read); return; }
+  const ab = e.target.closest('#lbaubtn');
+  if (ab){
+    const box = $('#lbau'), a = box.querySelector('audio'), open = box.hidden;
+    if (open){ box.hidden = false; ab.setAttribute('aria-expanded', 'true'); a.src = a.dataset.src; a.play().catch(() => {}); }
+    else stopAudio();
+  }
 });
 document.addEventListener('keydown', e => {
   if(lb.classList.contains('open')){

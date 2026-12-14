@@ -72,26 +72,32 @@
 
 <footer id="kontakt">
   <div class="wrap">
-    <div class="f-name">Jon Bach</div>
-    <div class="f-links caps">
-      <a href="mailto:jonbach2012@gmail.com">jonbach2012@gmail.com</a>
-      <a href="https://www.linkedin.com/in/jonbach2012" rel="noopener">LinkedIn →</a>
-    </div>
-    <p class="f-sig"><a href="https://theenginesbehind.com/" rel="noopener">Ejer du motoren?</a></p>
+    <p class="f-name">Jon Bach</p>
+    <p class="f-line caps"><span>Forfatter &amp; SystemTænker</span><a href="mailto:jonbach2012@gmail.com">Kontakt</a><a href="https://www.linkedin.com/in/jonbach2012" rel="noopener">LinkedIn</a></p>
+    <div class="f-sig" id="fsig"><p class="f-q" id="fq">Ejer du motoren?</p><a class="f-teb caps" href="https://theenginesbehind.com/" rel="noopener">THE ENGINES BEHIND ↗</a></div>
     <p class="f-note">Forsidemotiverne er koncepter og kan ændres inden udgivelse.</p>
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bogpræsentation" aria-describedby="lbcap">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbtitle">
   <button class="x" id="lbx" aria-label="Luk">×</button>
-  <button class="p" id="lbp" aria-label="Forrige">‹</button>
+  <button class="p" id="lbp" aria-label="Forrige bog">‹</button>
   <div class="lb-panel">
-    <img id="lbimg" alt="">
-    <div class="lb-cap caps" id="lbcap"></div>
-    <div class="lb-text" id="lbtext"></div>
-    <div class="lb-actions" id="lbactions"></div>
+    <div class="lb-view" id="lbview">
+      <p class="lb-head caps" id="lbcap"></p>
+      <div class="lb-body">
+        <button type="button" class="lb-cov" id="lbcov" aria-label="Vis forsiden i stort format" aria-pressed="false"><img id="lbimg" alt=""></button>
+        <div class="lb-info">
+          <h2 class="lb-title" id="lbtitle"></h2>
+          <div class="lb-text" id="lbtext"></div>
+          <div class="lb-actions" id="lbactions"></div>
+        </div>
+      </div>
+      <div id="lbmech"></div>
+    </div>
+    <div class="lb-reading" id="lbread" hidden></div>
   </div>
-  <button class="nx" id="lbn" aria-label="Næste">›</button>
+  <button class="nx" id="lbn" aria-label="Næste bog">›</button>
 </div>
 
 <script src="/assets/js/data.js"></script>

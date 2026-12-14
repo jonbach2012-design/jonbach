@@ -13,3 +13,8 @@ drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setM
 matchMedia('(min-width:821px)').addEventListener('change', e => { if(e.matches) setMenu(false); });
 
 document.addEventListener('keydown', e => { if(e.key === 'Escape') setMenu(false); });
+
+/* ── kontekstfooter: ét fælles element (#fq). Spørgsmålene ligger i FOOTER (data.js). Sider uden katalog sætter deres kontekst her. */
+function setFooterQuestion(q){ const el = document.querySelector('#fq'); if(el && q) el.textContent = q; }
+function setFooterVisible(v){ const el = document.querySelector('#fsig'); if(el) el.hidden = !v; }
+(function(){ const k = document.body.dataset.footer; if(k && FOOTER[k] && typeof FOOTER[k] === 'string') setFooterQuestion(FOOTER[k]); })();
