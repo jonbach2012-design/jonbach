@@ -14,6 +14,10 @@
   --accent:#ded9ca;
   --accent-t:#ded9ca;
   --teb:#C8943A;
+  /* de tre formidlingsdimensioner. -t = tekstvariant (kontrast mod --bg/--bg2). Erstatter ikke seriernes egen identitet. */
+  --oplev:#B94F60;--oplev-t:#DE5B69;
+  --forsta:#9294CE;
+  --eksp:#C8943A;
   --gut:clamp(1.25rem,4vw,3rem);
   --head:60px;
   --fs-label:.7rem;

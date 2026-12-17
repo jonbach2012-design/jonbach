@@ -12,6 +12,20 @@
 
 Hver fase er separate commits. Funktionelle ændringer blandes ikke med arkitektonisk migration. Referencepunkt: `v10-pre-architecture`.
 
+## Struktur efter Fase 1
+
+```
+index.html  om/  tankerne-bag/  corporate/   (de tre første genereres)
+nav.js  footer.js  robots.txt  sitemap.xml  CNAME  README.md
+assets/css/   tokens  base  layout  nav  components
+assets/js/    data.js (indhold)  catalog.js (filtre, bogdialog)
+assets/covers/  assets/brand/
+tools/        build-pages.py  check-links.py
+docs/         ARCHITECTURE  CONTENT-SCHEMA  URL-MIGRATION  CONTRIBUTING
+```
+
+Header, drawer og footer er markup i ÉN skabelon (generatoren) og virker uden JavaScript. `nav.js` og `footer.js` er adfærden. Sidens CSS-rækkefølge: tokens → base → layout → nav → components.
+
 ## Status
 
-Fase 1, trin 1: generatoren ligger i `tools/build-pages.py`. Output er verificeret byte-identisk med v10.
+Fase 1 gennemført på branch `arkitektur-fase1`; afventer samlet godkendelse før merge.
