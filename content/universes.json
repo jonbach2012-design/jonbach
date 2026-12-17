@@ -1,0 +1,87 @@
+{
+ "brand": {
+  "name": "Jon Bach",
+  "descriptor": "Forfatter & SystemTænker",
+  "statement": "Det, vi skaber. Det, der former os.",
+  "assets": {
+   "master": "assets/brand/jonbach-brand-v3.jpg",
+   "og": "assets/brand/jonbach-brand-og-v4.jpg",
+   "square": "assets/brand/jonbach-brand-square-v3.jpg"
+  }
+ },
+ "universes": [
+  {
+   "id": "system-noir",
+   "name": "System Noir",
+   "kind": "fiktion",
+   "identity": [
+    "Præcis",
+    "Uundgåelig",
+    "Nådesløs"
+   ],
+   "statement": "Forbrydelsen er symptomet. Systemet er historien.",
+   "accent": "#B94F60",
+   "accentText": "#DE5B69"
+  },
+  {
+   "id": "romaner",
+   "name": "Romaner",
+   "kind": "fiktion",
+   "identity": [
+    "Menneskelig",
+    "Reflekterende",
+    "Samfundsorienteret"
+   ],
+   "accent": "#8C9CA8",
+   "accentText": "#8C9CA8"
+  },
+  {
+   "id": "satire",
+   "name": "Satire",
+   "kind": "fiktion",
+   "identity": [
+    "Provokerende",
+    "Absurd",
+    "Respektløs"
+   ],
+   "accent": "#29C7C4",
+   "accentText": "#29C7C4",
+   "accent2": "#ED3992"
+  },
+  {
+   "id": "non-fiktion",
+   "name": "Non-fiktion",
+   "kind": "non-fiktion",
+   "identity": [
+    "Analytisk",
+    "Intellektuel",
+    "Visionær"
+   ],
+   "accent": "#9294CE",
+   "accentText": "#9294CE"
+  }
+ ],
+ "footer": {
+  "default": "Ejer du motoren?",
+  "tankerne": "Hvem ejer egentlig de systemer, der former vores virkelighed?",
+  "om": "Ejer du motoren?",
+  "brand": {
+   "system-noir": "Hvem former de regler, vi lever efter?",
+   "romaner": "Hvad sker der med os, når verden ændrer sig omkring os?",
+   "satire": "Hvem kontrollerer dem, der kontrollerer os?",
+   "non-fiktion": "Hvem ejer mulighederne for at vælge anderledes?"
+  },
+  "series": {
+   "familien-kjaer": "Hvornår bliver omsorg til magt?",
+   "menneskearkitekten": "Former du systemet, eller former systemet dig?",
+   "de-ensomme": "Hvem tjener på vores ensomhed?",
+   "anders": "Hvem ejer egentlig løsningen på dit problem?",
+   "oliver": "Er du blevet friere – eller blot mere effektiv?",
+   "how-the-fuck": "Hvem kontrollerer dem, der kontrollerer os?",
+   "the-choice-trilogy": "Har du et valg, hvis du ikke har et alternativ?",
+   "the-engines-behind": "Hvem ejer de systemer, vi er afhængige af?",
+   "paavirket": "Hvem former dine valg?"
+  },
+  "tebUrl": "https://theenginesbehind.com/"
+ }
+}

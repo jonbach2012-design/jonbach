@@ -1,15 +1,21 @@
-"""build-pages.py — genererer index.html, om/index.html og tankerne-bag/index.html.
+"""build-pages.py — genererer fra content/*.json: assets/js/data.js, index.html, om/, tankerne-bag/,
+bogsiderne under universer/<univers>/<serie>/<bog>/ og sitemap.xml.
 
 Kør fra repoets rod:   python3 tools/build-pages.py
 Kontrol uden at skrive: python3 tools/build-pages.py --check   (exit 1 hvis de committede sider afviger)
 
 De genererede HTML-filer COMMITTES. Siden har ingen runtime-afhængighed af dette script.
 """
-import os, sys
+import os, sys, json, html as _html
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+os.sep
 CHECK='--check' in sys.argv
 
 _diff=[]
+def _load(rel): return json.load(open(ROOT+rel,encoding='utf-8'))
+_U=_load('content/universes.json'); _B=_load('content/books.json')
+BRAND,BRANDS,FOOTER_D,SERIES=_U['brand'],_U['universes'],_U['footer'],_B['series']
+def shown(o): return o.get('visible') is not False
+def bookpath(s,b): return f"/universer/{s['brand']}/{s['slug']}/{b['slug']}/"
 def _write(rel,txt):
     p=ROOT+rel
     if CHECK:
@@ -21,24 +27,10 @@ DESC='Det, vi skaber. Det, der former os. System Noir · Romaner · Satire · No
 OGIMG='https://jonbach.dk/assets/brand/jonbach-brand-og-v4.jpg'
 SQIMG='https://jonbach.dk/assets/brand/jonbach-brand-square-v3.jpg'
 ALT='Jon Bach — Forfatter &amp; SystemTænker. Det, vi skaber. Det, der former os.'
-def head(title,url,desc=DESC,descnl=True):
+def head(title,url,desc=DESC,descnl=True,og=None,htmlattr=''):
     d2=desc.replace('. System','.&#10;System') if descnl else desc
-    return f'''<!DOCTYPE html>
-<html lang="da">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title}</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="{url}">
-<!-- Social sharing. Skal afspejle BRAND i assets/js/data.js (descriptor + billeder). Billedfilerne har versionsnummer i navnet for at omgå preview-cache: skift versionsnummer (v4 → v5) ved ny grafik. -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Jon Bach">
-<meta property="og:locale" content="da_DK">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{d2}">
-<meta property="og:url" content="{url}">
-<meta property="og:image" content="{OGIMG}">
+    if og is None:
+        imgs=f'''<meta property="og:image" content="{OGIMG}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -47,12 +39,32 @@ def head(title,url,desc=DESC,descnl=True):
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="{ALT}">
+<meta property="og:image:alt" content="{ALT}">'''
+        tw=OGIMG; talt=ALT
+    else:
+        imgs=f'<meta property="og:image" content="{og[0]}">\n<meta property="og:image:alt" content="{og[1]}">'
+        tw=og[0]; talt=og[1]
+    return f'''<!DOCTYPE html>
+<html lang="da"{htmlattr}>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<!-- Social sharing. Skal afspejle BRAND i content/universes.json (descriptor + billeder). Billedfilerne har versionsnummer i navnet for at omgå preview-cache: skift versionsnummer (v4 → v5) ved ny grafik. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jon Bach">
+<meta property="og:locale" content="da_DK">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{d2}">
+<meta property="og:url" content="{url}">
+{imgs}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{d2}">
-<meta name="twitter:image" content="{OGIMG}">
-<meta name="twitter:image:alt" content="{ALT}">
+<meta name="twitter:image" content="{tw}">
+<meta name="twitter:image:alt" content="{talt}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -103,7 +115,8 @@ def footer(q=FQ_DEFAULT,note=''):
 SCRIPTS_BASE='<script src="/assets/js/data.js"></script>\n<script src="/nav.js"></script>\n<script src="/footer.js"></script>\n'
 
 # ---------- index ----------
-idx=head('Jon Bach — Forfatter &amp; SystemTænker','https://jonbach.dk/')+header('universer')+'''
+idx_head=head('Jon Bach — Forfatter &amp; SystemTænker','https://jonbach.dk/')
+idx_rest=header('universer')+'''
 <main id="top">
   <section class="hero">
     <div class="wrap hero-copy">
@@ -122,7 +135,7 @@ idx=head('Jon Bach — Forfatter &amp; SystemTænker','https://jonbach.dk/')+hea
     <div class="wrap">
       <div class="brandnav caps" id="brandnav" role="group" aria-label="Vis univers"></div>
       <div id="series"></div>
-      <noscript><p class="caps" style="color:var(--muted);padding:2rem 0">Serierne kræver JavaScript. System Noir: Familien Kjær · Menneskearkitekten · De Ensomme. Romaner: Oliver fra Lyngby · Anders. Satire: How the Fuck. Non-fiktion: The Choice Trilogy · The Engines Behind · Påvirket.</p></noscript>
+      @@SERIES_NOSCRIPT@@
     </div>
   </section>
 </main>
@@ -151,6 +164,9 @@ idx=head('Jon Bach — Forfatter &amp; SystemTænker','https://jonbach.dk/')+hea
 </div>
 
 '''+SCRIPTS_BASE+'<script src="/assets/js/catalog.js"></script>\n</body>\n</html>\n'
+_ns=' '.join(f"{_html.escape(bd['name'])}: "+' · '.join(_html.escape(x['name']) for x in SERIES if x['brand']==bd['id'] and shown(x))+'.' for bd in BRANDS)
+idx_rest=idx_rest.replace('@@SERIES_NOSCRIPT@@','<noscript><p class="caps" style="color:var(--muted);padding:2rem 0">Serierne kræver JavaScript. '+_ns+'</p></noscript>')
+idx=idx_head+idx_rest
 _write('index.html',idx)
 
 # ---------- tankerne bag ----------
@@ -228,6 +244,54 @@ om=head('Om — Jon Bach','https://jonbach.dk/om/','Jon Bach — Forfatter & Sys
 '''+footer(FQ_OM)+'\n'+SCRIPTS_BASE+'</body>\n</html>\n'
 os.makedirs(ROOT+'om',exist_ok=True)
 _write('om/index.html',om)
+# ---------- data.js (genereres fra content/*.json) ----------
+def _js(o): return json.dumps(o,ensure_ascii=False,separators=(',',':'))
+_datajs=('/* GENERERET af tools/build-pages.py fra content/universes.json og content/books.json. Redigér ikke her; skema: docs/CONTENT-SCHEMA.md */\n'
+ 'const BRAND = '+_js(BRAND)+';\n\n'
+ 'const BRANDS = [\n'+',\n'.join('  '+_js(x) for x in BRANDS)+'\n];\n\n'
+ 'const SERIES = [\n'+',\n'.join('  '+_js(x) for x in SERIES)+'\n];\n\n'
+ 'const FOOTER = '+_js(FOOTER_D)+';\n')
+_write('assets/js/data.js',_datajs)
+
+# ---------- bogsider: universer/<univers>/<serie>/<bog>/index.html ----------
+DL_DIRS={'satire':'satire/'}   # skal matche DL_DIRS i assets/js/catalog.js
+def _lines(v): return [str(x).strip() for x in (v if isinstance(v,list) else [v] if v else []) if str(x or '').strip()]
+_gen=set(); _urls=[]
+for sr in SERIES:
+    if not shown(sr): continue
+    for bk in sr['books']:
+        if not shown(bk) or not bk.get('cover'): continue
+        path=bookpath(sr,bk); rel=path.strip('/')+'/index.html'; _gen.add(rel)
+        hook=[] if bk.get('hookDraft') else _lines(bk.get('hook'))
+        hook=hook or _lines(bk.get('text'))
+        syn=[] if bk.get('synopsisDraft') else _lines(bk.get('synopsis'))
+        desc=_html.escape(' '.join(hook) or sr.get('blurb') or DESC,quote=True)
+        t=_html.escape(bk['title'],quote=True); url='https://jonbach.dk'+path
+        alt=_html.escape(bk.get('alt') or bk['title'],quote=True)
+        h=head(t+' — Jon Bach',url,desc,False,og=('https://jonbach.dk/assets/covers/'+bk['cover'],alt),htmlattr=' data-bog="'+bk['id']+'"')
+        dl=bk.get('download'); dla=''
+        if dl and sr['brand'] in DL_DIRS:
+            dla='<p class="praxis-link caps"><a href="/downloads/'+DL_DIRS[sr['brand']]+_html.escape(dl['file'])+'" download>'+_html.escape(dl.get('label','Download'))+'</a> · '+_html.escape(dl.get('note',''))+'</p>'
+        fb=('<noscript><article class="wrap about"><div class="essay"><p class="about-role caps">'+_html.escape(sr['name'])+'</p><h1>'+t+'</h1>'
+            +''.join('<p class="about-lead">'+_html.escape(x)+'</p>' for x in hook)
+            +'<div class="prose">'+''.join('<p>'+_html.escape(x)+'</p>' for x in syn)+'</div>'+dla
+            +'<p class="praxis-link caps"><a href="/#'+sr['id']+'">Se serien</a></p></div></article></noscript>')
+        page=h+idx_rest.replace('<main id="top">','<main id="top">\n'+fb,1)
+        if not CHECK: os.makedirs(ROOT+os.path.dirname(rel),exist_ok=True)
+        _write(rel,page)
+        if not bk.get('hookDraft'): _urls.append(url)
+_orph=[]
+for d,_,fs in os.walk(ROOT+'universer'):
+    for f in fs:
+        r=os.path.relpath(os.path.join(d,f),ROOT).replace(os.sep,'/')
+        if r not in _gen: _orph.append(r)
+if _orph:
+    print('ADVARSEL: sider uden indhold i content/*.json (slet manuelt): '+', '.join(_orph))
+    if CHECK: _diff.extend('ORPHAN '+r for r in _orph)
+
+# ---------- sitemap.xml ----------
+_sm=['https://jonbach.dk/','https://jonbach.dk/tankerne-bag/','https://jonbach.dk/om/']+_urls
+_write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>'+u+'</loc></url>\n' for u in _sm)+'</urlset>\n')
 print('ok')
 
 if CHECK:
