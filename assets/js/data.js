@@ -140,7 +140,7 @@ const SERIES = [
     books:[ {n:'', id:'paavirket-paavirket', hook:"Hvad gav alkoholen dig, som blev stadig sværere at finde andre steder?", hookDraft:true, synopsis:["Alkohol er sjældent kun alkohol. Den kan få en funktion i et menneskes liv: at skabe ro, lette en svær aften eller gøre det nemmere at være sammen med andre. Men med tiden kan prisen for den lettelse blive større, og det, der før var et valg, kan blive en vane, der er vanskelig at bryde.", "PÅVIRKET undersøger afhængighed gennem et andet perspektiv end skyld og skam. Hvilke behov opfylder alkoholen? Hvad koster det på længere sigt? Og hvordan kan vi opbygge andre måder at møde de samme behov på?", "En undersøgelse af afhængighed, indlæring og muligheden for gradvist at genvinde handlefrihed."], synopsisDraft:true, title:'Påvirket', mechanismQuestion:"Hvor meget af det, vi opfatter som vores egne valg, er egentlig vores?", mechanismDraft:true, cover:'paavirket.jpg', ratio:'408 / 579', alt:'PÅVIRKET — Rus. Mennesker. Mekanismer. Kraftig sans-titel, PÅVIRK i elfenben og ET i lilla'} ]}
 ];
 
-/* KONTEKSTFOOTER — ét spørgsmål pr. kontekst. Vælges af setFooterContext() (site.js).
+/* KONTEKSTFOOTER — ét spørgsmål pr. kontekst. Vælges af setFooterQuestion() (footer.js).
    Prioritet: valgt univers (serie-id) > aktivt genrefilter (brand-id) > default. Sider: tankerne / om.
    Aldrig scroll, tilfældighed eller rotation. Åben bogdialog viser bogens eget mechanismQuestion i stedet. */
 const FOOTER = {
