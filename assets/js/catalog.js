@@ -2,6 +2,8 @@
 
 const COVERS = '/assets/covers/';
 const AUDIO = '/assets/audio/';
+const DOWNLOADS = '/downloads/';
+const DL_DIRS = {satire:'satire/'};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shown = o => o.visible !== false;
@@ -157,6 +159,7 @@ const lb = $('#lb'); let cur = {s:null, list:[], i:0}, opener = null, reading = 
 const lines = v => (Array.isArray(v) ? v : v ? [v] : []).map(x => String(x ?? '').trim()).filter(Boolean);
 const paras = v => (Array.isArray(v) ? v : typeof v === 'string' ? v.split(/\n\s*\n/) : []).map(x => String(x ?? '').trim()).filter(Boolean);
 const safeFile = f => typeof f === 'string' && /^[\w][\w .()-]*\.(mp3|m4a|ogg|wav)$/i.test(f.trim());
+const safeDl = f => typeof f === 'string' && /^[\w][\w .()-]*\.pdf$/i.test(f.trim());
 const safeHttps = u => typeof u === 'string' && /^https:\/\/[^\s"<>]+$/i.test(u.trim());
 function stopAudio(){
   lb.querySelectorAll('audio').forEach(a => { a.pause(); a.removeAttribute('src'); a.load(); });
@@ -197,6 +200,8 @@ function showLB(){
     (ex.length ? row('ex', 'Læs en forsmag', 'Oplev sproget og stemningen.') : '') +
     (syn.length ? row('syn', 'Læs synopsis', 'Opdag fortællingen.') : '') +
     (au ? `<button type="button" class="lb-row" id="lbaubtn" aria-expanded="false" aria-controls="lbau"><span class="lb-row-t">Lyt til essay · ${esc(au)}</span><span class="lb-row-s">Reflektér over værket.</span><i aria-hidden="true">▶</i></button><div class="lb-audio" id="lbau" hidden><audio controls preload="none" data-src="${esc(AUDIO + b.audioUrl.trim())}"></audio></div>` : '');
+  const dl = b.download && safeDl(b.download.file) && DL_DIRS[br.id] ? b.download : null;
+  if (dl) $('#lbactions').insertAdjacentHTML('beforeend', `<a class="lb-row" href="${esc(DOWNLOADS + DL_DIRS[br.id] + dl.file.trim())}" download><span class="lb-row-t">${esc(dl.label || 'Download (PDF)')}</span><span class="lb-row-s">${esc(dl.note || '')}</span><i aria-hidden="true">↓</i></a>`);
   /* TEB-passagen står altid sidst. Spørgsmålet er bogens eget og vises først i dialogen (ikke på katalogkort). Foreløbige spørgsmål kun med ?kladde. */
   const mq = String(b.mechanismQuestion ?? '').trim(), showQ = mq && (!b.mechanismDraft || KLADDE);
   const head = br.id === 'satire' ? 'Mekanismen bag satiren' : br.kind === 'non-fiktion' ? 'Det centrale spørgsmål' : 'Mekanismen bag fortællingen';
