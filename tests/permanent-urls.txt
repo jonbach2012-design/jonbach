@@ -1,0 +1,25 @@
+# Permanente bog-URL'er. Må kun få linjer TILFØJET. Fjernelse/ændring bryder delte links.
+/universer/system-noir/familien-kjaer/bundfaldet/
+/universer/system-noir/familien-kjaer/vedbenden/
+/universer/system-noir/familien-kjaer/tarantellen/
+/universer/system-noir/familien-kjaer/hosten/
+/universer/system-noir/menneskearkitekten/stutteriet/
+/universer/system-noir/menneskearkitekten/kuren/
+/universer/system-noir/menneskearkitekten/foraedlingen/
+/universer/system-noir/menneskearkitekten/renselsen/
+/universer/system-noir/menneskearkitekten/skabelsen/
+/universer/system-noir/de-ensomme/kyllingefangeren/
+/universer/romaner/oliver-fra-lyngby/belonningen/
+/universer/romaner/oliver-fra-lyngby/tolerancen/
+/universer/romaner/oliver-fra-lyngby/kontrollen/
+/universer/romaner/anders/skrobeligheden/
+/universer/romaner/anders/sporet/
+/universer/romaner/anders/exit/
+/universer/satire/how-the-fuck/how-the-fuck/
+/universer/non-fiktion/the-choice-trilogy/the-field/
+/universer/non-fiktion/the-choice-trilogy/the-switch/
+/universer/non-fiktion/the-choice-trilogy/the-rebuild/
+/universer/non-fiktion/the-engines-behind/fragility/
+/universer/non-fiktion/the-engines-behind/the-trace/
+/universer/non-fiktion/the-engines-behind/exit/
+/universer/non-fiktion/paavirket/paavirket/

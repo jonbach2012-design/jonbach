@@ -122,7 +122,7 @@ const Q={}; SERIES.SERIES.forEach(s=>s.books.forEach(b=>{Q[s.id+'|'+b.title]=b;}
  {const {ctx,p}=await open(b,BASE+'/?bog=findes-ikke',vp(1440),errs,'bogx'); ok('ukendt ?bog → almindeligt katalog',await p.evaluate(()=>!document.querySelector('#lb').classList.contains('open'))&&(await p.$$('button.cover')).length===24); await ctx.close();}
  {const ctx0=await b.newContext({...vp(1440),permissions:['clipboard-read','clipboard-write'],reducedMotion:'reduce'}); const p=await ctx0.newPage(); await p.goto(BASE+'/?kladde',{waitUntil:'networkidle'}); await eager(p);
   await p.click('button.cover[data-s="oliver"][data-i="0"]'); await p.click('#lbcopy'); await p.waitForTimeout(200);
-  const cb=await p.evaluate(()=>navigator.clipboard.readText()); ok('Kopiér link: ?bog + bevarer ?kladde',cb===BASE+'/?kladde=&bog=oliver-belonningen'||cb===BASE+'/?kladde&bog=oliver-belonningen',cb); ok('Kopiér link feedback',(await p.textContent('#lbcopy'))==='Link kopieret');
+  const cb=await p.evaluate(()=>navigator.clipboard.readText()); ok('Kopiér link: permanent URL + bevarer ?kladde',cb===BASE+'/universer/romaner/oliver-fra-lyngby/belonningen/?kladde='||cb===BASE+'/universer/romaner/oliver-fra-lyngby/belonningen/?kladde',cb); ok('Kopiér link feedback',(await p.textContent('#lbcopy'))==='Link kopieret');
   await p.keyboard.press('Escape'); await p.goto(cb,{waitUntil:'networkidle'}); await p.waitForTimeout(200); ok('Delt link virker i ny fane',(await p.textContent('#lbtitle'))==='Belønningen');
   await p.goBack().catch(()=>{}); await ctx0.close();}
  // ---- demo: alle indholdstilstande ----

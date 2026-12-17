@@ -8,17 +8,19 @@
 
 ## Faser
 
-0. Kortlægning (afsluttet). 1. Fundament: generator i repo, README, derefter delt CSS, `nav.js`, `footer.js`. 2. Indholdsmodel (`content/*.json`). 3. Per-bog-sider og universer. 4. Tankerne bag og TEB Inside. 5. Redirects, SEO, tilgængelighed, QA.
+0. Kortlægning. 1. Fundament: generator, delt CSS, `nav.js`, `footer.js`. 2. Indholdsmodel (`content/*.json`). 3. Permanente bog-URL'er og genererede bogsider. Fase 0–3 er gennemført. Fase 4–5 (Tankerne bag/TEB Inside, redirects/SEO/tilgængelighed) er ikke gennemført og ikke planlagt; arkitekturprojektet er afsluttet efter Fase 3 (beslutning 17. dec 2026).
 
 Hver fase er separate commits. Funktionelle ændringer blandes ikke med arkitektonisk migration. Referencepunkt: `v10-pre-architecture`.
 
-## Struktur efter Fase 1
+## Struktur
 
 ```
 index.html  om/  tankerne-bag/  corporate/   (de tre første genereres)
 nav.js  footer.js  robots.txt  sitemap.xml  CNAME  README.md
 assets/css/   tokens  base  layout  nav  components
-assets/js/    data.js (indhold)  catalog.js (filtre, bogdialog)
+assets/js/    data.js (GENERERET)  catalog.js (filtre, bogdialog)
+content/      universes.json  books.json   (den ene indholdskilde)
+universer/    <univers>/<serie>/<bog>/index.html   (genereret, 1 pr. bog)
 assets/covers/  assets/brand/
 tools/        build-pages.py  check-links.py
 tests/        regressionstest (Playwright), se tests/README.md
@@ -30,4 +32,4 @@ Header, drawer og footer er markup i ÉN skabelon (generatoren) og virker uden J
 
 ## Status
 
-Fase 1 gennemført på branch `arkitektur-fase1`; afventer samlet godkendelse før merge.
+Fase 0–3 gennemført. Flow: `content/*.json` → `tools/build-pages.py` → `assets/js/data.js`, HTML-sider, bogsider og `sitemap.xml` (alt committet) → `tests/run.sh`. Produktion er ren statisk HTML/CSS/JS uden build.

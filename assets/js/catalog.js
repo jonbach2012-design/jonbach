@@ -242,15 +242,18 @@ lb.addEventListener('click', e => {
     else stopAudio();
   }
 });
-/* delingslink: /?bog=<bog-id> (øvrige parametre bevares). Ingen ny side, ingen tracking. */
-function bookLink(id){ const u = new URL(location.href); u.hash = ''; u.searchParams.set('bog', id); return u.toString(); }
+/* delingslink: permanent bog-URL /universer/<univers>/<serie>/<bog>/ (genereret side). Gamle /?bog=<bog-id> virker stadig. Ingen tracking. */
+function bookLink(id){
+  for (const s of SERIES) for (const b of s.books) if (b.id === id && s.slug && b.slug) { const u = new URL('/universer/' + s.brand + '/' + s.slug + '/' + b.slug + '/', location.origin); new URLSearchParams(location.search).forEach((v, k) => { if (k !== 'bog') u.searchParams.append(k, v); }); return u.toString(); }
+  const u = new URL(location.href); u.hash = ''; u.searchParams.set('bog', id); return u.toString();
+}
 function copyLink(btn){
   const url = bookLink(btn.dataset.id), done = () => { btn.textContent = 'Link kopieret'; setTimeout(() => { if (btn.dataset.id === cur.list[cur.i]?.id) btn.textContent = 'Kopiér link'; }, 2200); };
   const fallback = () => { const t = document.createElement('textarea'); t.value = url; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch(e){} t.remove(); ok ? done() : (btn.textContent = url); btn.focus(); };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
 }
 function openFromQuery(){
-  const id = new URLSearchParams(location.search).get('bog'); if (!id) return;
+  const id = new URLSearchParams(location.search).get('bog') || document.documentElement.dataset.bog; if (!id) return;
   let hit = null; SERIES.forEach(s => s.books.forEach((b, i) => { if (b.id === id) hit = {s, i, b}; }));
   if (!hit || !shown(hit.s) || !shown(hit.b) || !hit.b.cover) return;           /* ukendt id → almindeligt katalog */
   const sec = document.getElementById(hit.s.id); if (!sec) return;

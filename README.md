@@ -4,9 +4,11 @@ Forfatter & SystemTænker. Statisk site på GitHub Pages — almindelig HTML, CS
 
 ## Struktur (nu)
 
-- `index.html`, `om/`, `tankerne-bag/` — genereres af `tools/build-pages.py` og committes som HTML
+- `content/` — indholdet (én kilde): `universes.json`, `books.json`
+- `index.html`, `om/`, `tankerne-bag/`, `universer/<univers>/<serie>/<bog>/`, `assets/js/data.js`, `sitemap.xml` — genereres af `tools/build-pages.py` og committes
+- `tests/` — regressionstest (`bash tests/run.sh`)
 - `corporate/index.html` — selvstændig professionel profil, må ikke ændres uden særlig aftale
-- `assets/` — CSS, JS (`data.js` = indhold, `catalog.js`), `nav.js` og `footer.js` i roden, forsider og brandbilleder
+- `assets/` — CSS, JS (`data.js` = genereret, `catalog.js`), `nav.js` og `footer.js` i roden, forsider og brandbilleder
 
 ## Arbejdsgang
 
