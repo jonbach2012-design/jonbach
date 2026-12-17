@@ -37,6 +37,11 @@ python3 tests/cmpshots.py /tmp/shots/base /tmp/shots/new
 
 Reference for Fase 1 (arkitekturmigrering uden indholdsændring): tagget `v10-pre-architecture` (c86b552) mod `main` på merge 3730787.
 
+## Kendt usikkerhed
+
+- **Pixel-sammenligning kan give enkeltstående falske forskelle.** Ved sammenligning af en permanent bogside med `/?bog=` (8 par, 1280 og 390 px) afveg ét par (`oliver-belonningen`, 1280 px) i én kørsel og var pixelidentisk i to gentagelser og i en direkte diff. Årsagen er ikke fastslået; mest sandsynligt timing i billedindlæsning eller animation. Behandling: gentag målingen, og undersøg kun, hvis forskellen er reproducerbar. Den blokerer ikke merge. De 17 baseline-billeder har været deterministiske (to kørsler, 0 forskelle).
+- Testene kontrollerer ikke live-deployment og kan ikke nå Google Fonts fra sandboxen (skrifttyper serveres lokalt).
+
 ## Afgrænsning
 
 Testene kontrollerer ikke live-deployment. Efter merge: åbn sitet, kontrollér `/robots.txt`, `/sitemap.xml`, burger-menu og en bogdialog manuelt.

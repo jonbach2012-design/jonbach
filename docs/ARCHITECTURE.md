@@ -8,7 +8,7 @@
 
 ## Faser
 
-0. Kortlægning. 1. Fundament: generator, delt CSS, `nav.js`, `footer.js`. 2. Indholdsmodel (`content/*.json`). 3. Permanente bog-URL'er og genererede bogsider. Fase 0–3 er gennemført. Fase 4–5 (Tankerne bag/TEB Inside, redirects/SEO/tilgængelighed) er ikke gennemført og ikke planlagt; arkitekturprojektet er afsluttet efter Fase 3 (beslutning 17. dec 2026).
+0. Kortlægning. 1. Fundament: generator, delt CSS, `nav.js`, `footer.js`. 2. Indholdsmodel (`content/*.json`). 3. Permanente bog-URL'er og genererede bogsider. Fase 0–3 er gennemført. Fase 4–5 (Tankerne bag/TEB Inside, redirects/SEO/tilgængelighed) udgår som selvstændige udviklingsfaser. Arkitekturprojektet på jonbach.dk er afsluttet efter Fase 3 og godkendt produktionskontrol (beslutning 17. dec 2026). Ingen yderligere arkitekturudvikling; fremtidige ændringer er almindelig vedligeholdelse efter `docs/CONTRIBUTING.md`.
 
 Hver fase er separate commits. Funktionelle ændringer blandes ikke med arkitektonisk migration. Referencepunkt: `v10-pre-architecture`.
 
