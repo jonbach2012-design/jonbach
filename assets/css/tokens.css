@@ -1,0 +1,26 @@
+/* tokens.css — design-tokens: farver, typografi, afstande. ÉN kilde. Brandfarver pr. serie sættes som --accent/--accent-t på elementet. */
+
+/* ── TOKENS ──
+   Fælles grundfarver her. Brandfarver (accent / accent-t) ligger ét sted: BRANDS i scriptet,
+   og sættes som CSS-variabler på det element de gælder for.
+   --accent   = grafik (streger, prikker). Mindst 3:1 mod baggrunden.
+   --accent-t = tekst.                      Mindst 4,5:1 mod både --bg og --bg2.            */
+:root{
+  --bg:#0c0c0c;
+  --bg2:#141414;
+  --ivory:#ded9ca;
+  --muted:#a6a6a6;
+  --rule:#262626;
+  --accent:#ded9ca;
+  --accent-t:#ded9ca;
+  --teb:#C8943A;
+  --gut:clamp(1.25rem,4vw,3rem);
+  --head:60px;
+  --fs-label:.7rem;
+  --ls-label:.22em;
+  --fs-title:clamp(1.75rem,3.2vw,2.4rem);
+  --fs-body:.92rem;
+  --serif:'Cormorant Garamond','Times New Roman',serif;
+  --grot:'Bebas Neue','Arial Narrow',Impact,sans-serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+}
