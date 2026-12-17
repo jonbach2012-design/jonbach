@@ -207,27 +207,21 @@ os.makedirs(ROOT+'tankerne-bag',exist_ok=True)
 _write('tankerne-bag/index.html',tb)
 
 # ---------- om ----------
-om=head('Om — Jon Bach','https://jonbach.dk/om/','Jon Bach — Forfatter & SystemTænker. Jeg er optaget af det, der sjældent bliver synligt: de mekanismer, som former vores liv, vores relationer og vores mulighed for at vælge.',False)+header('om','om')+'''
+om=head('Om — Jon Bach','https://jonbach.dk/om/','Jon Bach — Forfatter & SystemTænker. Det, vi skaber. Det, der former os.',False)+header('om','om')+'''
 <main class="page" id="top">
   <article class="wrap about">
     <div class="essay">
-      <h1>Om forfatteren</h1>
-      <p class="about-lead">Jeg er optaget af det, der sjældent bliver synligt: de mekanismer, som former vores liv, vores relationer og vores mulighed for at vælge.</p>
+      <h1>Jon Bach</h1>
+      <p class="about-role caps">Forfatter &amp; SystemTænker</p>
+      <p class="about-lead">Det, vi skaber. Det, der former os.</p>
       <div class="prose">
-        <p>Gennem mit arbejde med teknologi, forretningsprocesser og organisatoriske systemer har jeg set, hvordan fornuftige beslutninger kan få uforudsete konsekvenser. Den nysgerrighed har fundet vej ind i mit forfatterskab — fra psykologisk krimi og samfundsromaner til satire og non-fiktion.</p>
-        <p>Jeg er mindre interesseret i, hvem der har skylden, end i hvordan vi endte her. Og i, hvad der kunne være anderledes.</p>
-        <p>Jeg bor i Aalborg. Ved siden af bøgerne udvikler jeg THE ENGINES BEHIND, et digitalt laboratorium, hvor idéerne kan undersøges, udfordres og afprøves.</p>
+        <p>Jeg ser systemer og sammenhænge, hvor andre ser relationer.</p>
+        <p>Det fascinerer mig, hvordan de mekanismer, vi anvender til at forstå økonomi, organisationer og teknologi, også kan bruges til at forstå menneskelig adfærd, kærlighed, afhængighed og magt.</p>
+        <p>Mennesker fortæller sig selv historier for at kunne leve med deres valg. Vi tror gerne, at vi er unikke, frie og rationelle. Jeg er optaget af, hvad der sker, når vi udfordrer de forestillinger.</p>
+        <p>Jeg skriver om menneskelige relationer, som jeg ikke altid selv magter. Jeg bygger systemer, også når ingen har bedt om dem. Og jeg har en næsten urimelig tiltro til, at selv komplicerede menneskelige forhold kan sættes på formel. Det handler bare om at finde de rigtige variabler.</p>
+        <p>Hvis jeg havde fuldstændig økonomisk frihed, ville jeg sandsynligvis gøre meget af det samme som nu: skrive bøger, researche, bygge systemer og undersøge, hvordan vi kan skabe et mere bæredygtigt samfund. Dog med lidt mere sol og lidt flere bjerge.</p>
+        <p>Mit mål er ikke at fortælle mennesker, hvad de skal tænke. Det er at få dem til at tvivle på de historier, de fortæller sig selv – og undersøge, hvem der egentlig former deres virkelighed.</p>
       </div>
-      <h2 class="praxis-h">Fra tænkning til praksis</h2>
-      <div class="prose">
-        <p>De samme spørgsmål, jeg undersøger i bøgerne, gælder også de systemer, jeg selv anvender:</p>
-      </div>
-      <p class="praxis-q">Ejer du motoren?<br>Betjener du motoren?<br>Eller er du ved at blive input til motoren?</p>
-      <div class="prose">
-        <p>Mine hjemmesider er et lille eksempel. De er bygget med åbne webstandarder, versionsstyret kildekode og egne domæner. Ikke for at undgå enhver afhængighed, men for at bevare muligheden for at forstå, ændre og forlade de systemer, jeg bruger.</p>
-      </div>
-      <p class="praxis-close">Ej kapabiliteten. Bevar alternativerne. Undgå unødig afhængighed.</p>
-      <p class="praxis-link caps"><a href="https://theenginesbehind.com/" rel="noopener">Udforsk THE ENGINES BEHIND ↗</a></p>
     </div>
   </article>
 </main>
