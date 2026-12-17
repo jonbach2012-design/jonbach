@@ -1,7 +1,8 @@
-/* Fælles for alle sider: descriptor i headeren + mobilmenu */
+/* nav.js — den centrale navigation: headerens descriptor, mobilmenu (burger + drawer).
+   Markup (header + drawer) genereres af ÉN skabelon i tools/build-pages.py og ligger i HTML'en, så navigationen virker uden JavaScript.
+   Kræver BRAND fra assets/js/data.js (indlæses først). Eksponerer globalt setMenu(open) — bruges af catalog.js (Escape i bogdialogen). */
 document.querySelectorAll('[data-brand="descriptor"]').forEach(e => { e.textContent = BRAND.descriptor; });
 
-/* burger */
 const burger = document.querySelector('#burger'), drawer = document.querySelector('#drawer');
 function setMenu(open){
   burger.classList.toggle('open', open); drawer.classList.toggle('open', open);
@@ -13,8 +14,3 @@ drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setM
 matchMedia('(min-width:821px)').addEventListener('change', e => { if(e.matches) setMenu(false); });
 
 document.addEventListener('keydown', e => { if(e.key === 'Escape') setMenu(false); });
-
-/* ── kontekstfooter: ét fælles element (#fq). Spørgsmålene ligger i FOOTER (data.js). Sider uden katalog sætter deres kontekst her. */
-function setFooterQuestion(q){ const el = document.querySelector('#fq'); if(el && q) el.textContent = q; }
-function setFooterVisible(v){ const el = document.querySelector('#fsig'); if(el) el.hidden = !v; }
-(function(){ const k = document.body.dataset.footer; if(k && FOOTER[k] && typeof FOOTER[k] === 'string') setFooterQuestion(FOOTER[k]); })();

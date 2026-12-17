@@ -89,7 +89,7 @@ FQ_DEFAULT='Ejer du motoren?'
 FQ_TANKERNE='Hvem ejer egentlig de systemer, der former vores virkelighed?'
 FQ_OM='Ejer du motoren?'
 def footer(q=FQ_DEFAULT,note=''):
-    # Ét fælles footerelement. Spørgsmålet i HTML er kontekstens statiske udgangspunkt (uden JS); setFooterQuestion() i site.js skifter det.
+    # Ét fælles footerelement. Spørgsmålet i HTML er kontekstens statiske udgangspunkt (uden JS); setFooterQuestion() i footer.js skifter det.
     n=f'\n    <p class="f-note">{note}</p>' if note else ''
     return f'''
 <footer id="kontakt">
@@ -100,7 +100,7 @@ def footer(q=FQ_DEFAULT,note=''):
   </div>
 </footer>
 '''
-SCRIPTS_BASE='<script src="/assets/js/data.js"></script>\n<script src="/assets/js/site.js"></script>\n'
+SCRIPTS_BASE='<script src="/assets/js/data.js"></script>\n<script src="/nav.js"></script>\n<script src="/footer.js"></script>\n'
 
 # ---------- index ----------
 idx=head('Jon Bach — Forfatter &amp; SystemTænker','https://jonbach.dk/')+header('universer')+'''

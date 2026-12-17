@@ -6,7 +6,7 @@ Forfatter & SystemTænker. Statisk site på GitHub Pages — almindelig HTML, CS
 
 - `index.html`, `om/`, `tankerne-bag/` — genereres af `tools/build-pages.py` og committes som HTML
 - `corporate/index.html` — selvstændig professionel profil, må ikke ændres uden særlig aftale
-- `assets/` — CSS, JS (`data.js` = indhold, `catalog.js`, `site.js`), forsider og brandbilleder
+- `assets/` — CSS, JS (`data.js` = indhold, `catalog.js`), `nav.js` og `footer.js` i roden, forsider og brandbilleder
 
 ## Arbejdsgang
 
