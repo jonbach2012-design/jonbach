@@ -101,6 +101,7 @@
 .about{padding-block:clamp(2.4rem,7vh,4.5rem) clamp(1.6rem,4vw,2.6rem)}
 .essay{max-width:70ch}
 .essay h1{font-size:clamp(1.1rem,1.6vw,1.3rem);font-family:var(--sans);font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);line-height:1.5;margin-bottom:1.4rem}
+.about-role{color:var(--muted);margin:-.4rem 0 1.4rem}
 .about-lead{font-family:var(--serif);font-weight:500;font-size:clamp(1.65rem,3vw,2rem);line-height:1.3;color:var(--ivory);margin-bottom:1.6rem}
 .essay .prose{max-width:none}
 .praxis-h{font-family:var(--sans);font-weight:400;font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted);margin:clamp(2.4rem,5vw,3.4rem) 0 1.2rem}
