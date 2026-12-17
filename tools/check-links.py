@@ -4,7 +4,7 @@ import os, re, sys
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 pages=[]
 for d,_,fs in os.walk(ROOT):
-    if '/.git' in d or '/node_modules' in d: continue
+    if '/.git' in d or '/node_modules' in d or '/tests' in d: continue
     for f in fs:
         if f.endswith('.html'): pages.append(os.path.join(d,f))
 bad=[]; n=0

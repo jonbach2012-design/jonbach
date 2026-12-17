@@ -1,0 +1,12 @@
+{
+  "name": "jonbach-tests",
+  "private": true,
+  "description": "Regressionstests for jonbach.dk. Kører lokalt; ingen del af produktionssitet.",
+  "scripts": { "test": "bash run.sh" },
+  "dependencies": {
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "playwright": "1.63.0"
+  }
+}

@@ -21,6 +21,8 @@ assets/css/   tokens  base  layout  nav  components
 assets/js/    data.js (indhold)  catalog.js (filtre, bogdialog)
 assets/covers/  assets/brand/
 tools/        build-pages.py  check-links.py
+tests/        regressionstest (Playwright), se tests/README.md
+downloads/    gratis PDF'er (satire/)
 docs/         ARCHITECTURE  CONTENT-SCHEMA  URL-MIGRATION  CONTRIBUTING
 ```
 
