@@ -21,5 +21,5 @@ sleep 1
 node mkdemo.js
 export NODE_PATH="$PWD/node_modules"
 rc=0
-for s in suite1 suite2 suite3 suite5; do echo "== $s"; node $s.js || rc=1; done
+for s in suite1 suite2 suite3 suite5 suite6; do echo "== $s"; node $s.js || rc=1; done
 exit $rc

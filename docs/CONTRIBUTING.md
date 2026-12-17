@@ -1,6 +1,6 @@
 # Bidrag og arbejdsgang
 
-- Siderne `index.html`, `om/` og `tankerne-bag/` genereres. Ret generatoren (`tools/build-pages.py`) eller indholdet (`assets/js/data.js`) — ikke HTML'en direkte.
+- `index.html`, `om/`, `tankerne-bag/`, `universer/**`, `assets/js/data.js` og `sitemap.xml` genereres. Ret generatoren (`tools/build-pages.py`) eller indholdet (`content/*.json`) — aldrig de genererede filer direkte. Se `docs/CONTENT-SCHEMA.md`.
 - Før merge: `bash tests/run.sh` (se `tests/README.md`).
 - Efter ændringer: `python3 tools/build-pages.py`, derefter `python3 tools/check-links.py`. `--check` på generatoren fejler, hvis committet HTML afviger.
 - `corporate/index.html` ændres ikke uden særlig aftale.
