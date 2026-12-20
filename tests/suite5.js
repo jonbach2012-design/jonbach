@@ -10,13 +10,13 @@ const Q={}; SERIES.SERIES.forEach(s=>s.books.forEach(b=>{Q[s.id+'|'+b.title]=b;}
  // ---- corporate ----
  const h=crypto.createHash('sha256').update(fs.readFileSync(SITE+'corporate/index.html')).digest('hex'); ok('corporate hash',h.startsWith('0a2a62e9a64f914e6441')&&h.endsWith('c0008'),h);
  // ---- data: 24 spørgsmål ----
- let n=0,dr=0; SERIES.SERIES.forEach(s=>s.books.forEach(x=>{ if(x.mechanismQuestion) n++; if(x.mechanismDraft) dr++; })); ok('24 questions',n===24,n); ok('1 draft (Påvirket)',dr===1&&Q['paavirket|Påvirket'].mechanismDraft===true);
- ok('9 series / 24 works',SERIES.SERIES.length===9&&SERIES.SERIES.reduce((a,s)=>a+s.books.length,0)===24);
- const counts={'familien-kjaer':4,'menneskearkitekten':5,'de-ensomme':1,'oliver':3,'anders':3,'how-the-fuck':1,'the-choice-trilogy':3,'the-engines-behind':3,'paavirket':1};
+ let n=0,dr=0; SERIES.SERIES.forEach(s=>s.books.forEach(x=>{ if(x.mechanismQuestion) n++; if(x.mechanismDraft) dr++; })); ok('25 questions',n===25,n); ok('1 draft (Påvirket)',dr===1&&Q['paavirket|Påvirket'].mechanismDraft===true);
+ ok('9 series / 25 works',SERIES.SERIES.length===9&&SERIES.SERIES.reduce((a,s)=>a+s.books.length,0)===25);
+ const counts={'familien-kjaer':4,'menneskearkitekten':5,'de-ensomme':2,'oliver':3,'anders':3,'how-the-fuck':1,'the-choice-trilogy':3,'the-engines-behind':3,'paavirket':1};
  ok('works per series',SERIES.SERIES.every(s=>counts[s.id]===s.books.length));
  // ---- produktion: hver forside åbner dialog med rigtigt spørgsmål ----
  {const {ctx,p}=await open(b,BASE+'/',vp(1440),errs,'prod'); await eager(p);
-  const covers=await p.$$('button.cover'); ok('24 covers clickable',covers.length===24,covers.length);
+  const covers=await p.$$('button.cover'); ok('25 covers clickable',covers.length===25,covers.length);
   const txt=await p.$$eval('.book',a=>a.map(x=>x.textContent).join(' ')); ok('no question text on catalog cards',!SERIES.SERIES.some(s=>s.books.some(x=>x.mechanismQuestion&&txt.includes(x.mechanismQuestion))));
   ok('no synopsis/forsmag/lyt buttons on cards',!/Læs synopsis|Læs en forsmag|Lyt til/.test(txt));
   let seen=0,mism=[],rowsAny=0;
@@ -29,12 +29,12 @@ const Q={}; SERIES.SERIES.forEach(s=>s.books.forEach(b=>{Q[s.id+'|'+b.title]=b;}
     else { if(!mq) mism.push('noq '+bk.title); else { const t=await mq.textContent(); if(t!==bk.mechanismQuestion) mism.push('q '+bk.title); seen++;
       const hd=await head.textContent(); const exp=sid==='how-the-fuck'?'Mekanismen bag satiren':['the-choice-trilogy','the-engines-behind','paavirket'].includes(sid)?'Det centrale spørgsmål':'Mekanismen bag fortællingen'; if(hd!==exp) mism.push('head '+bk.title+hd);
       const col=await mq.evaluate(e=>getComputedStyle(e).color); if(col!=='rgb(200, 148, 58)') mism.push('col '+bk.title+col);
-      const a=await p.$('.lb-mech a.lb-teb'); const href=await a.getAttribute('href'); if(href!=='https://theenginesbehind.com/') mism.push('href '+bk.title+href); } }
+      const a=await p.$('.lb-mech a.lb-teb'); const href=await a.getAttribute('href'); if(href!==(bk.tebUrl||'https://theenginesbehind.com/')) mism.push('href '+bk.title+href); } }
     const rr=await p.$$eval('.lb-row[data-read]',a=>a.map(x=>x.dataset.read)); rowsAny+=rr.filter(x=>x!=='syn').length; if(bk.mechanismDraft?rr.length!==0:(rr.length!==1||rr[0]!=='syn')) mism.push('rows '+bk.title+rr);
     if(rr[0]==='syn'){ await p.click('.lb-row[data-read="syn"]'); const np=await p.$$eval('.lb-syn p',a=>a.length); if(np!==bk.synopsis.length) mism.push('synpar '+bk.title+np); if((await p.textContent('.lb-syn p'))!==bk.synopsis[0]) mism.push('syn0 '+bk.title); await p.click('#lbback'); }
     if(await p.evaluate(()=>document.querySelector('#fsig').hidden!==true)) mism.push('footer visible in dlg');
     await p.keyboard.press('Escape'); }
-  ok('23 questions shown, all matching (title/question/heading/amber/link)',seen===23&&mism.length===0,JSON.stringify(mism)+seen);
+  ok('24 questions shown, all matching (title/question/heading/amber/link)',seen===24&&mism.length===0,JSON.stringify(mism)+seen);
   ok('production: only synopsis rows (no forsmag/lyd without content); Påvirket none',rowsAny===0,rowsAny);
   { await p.goto(BASE+'/?bog=how-the-fuck-how-the-fuck'); await p.waitForTimeout(800); const a=await p.$('#lbactions a.lb-row'); const h=a?await a.getAttribute('href'):''; const r=h?await p.request.get(BASE+h):null; ok('HTF: download-række → /downloads/satire/…pdf (200, pdf)',h==='/downloads/satire/HOW_THE_FUCK_manuskript_v03.pdf'&&r&&r.status()===200&&/pdf/.test(r.headers()['content-type']),h+(r?r.status():'')); ok('HTF: foreløbig-note vises',/Faktatjek udestår/.test(await p.textContent('#lbactions'))); }
   await ctx.close();}
@@ -119,7 +119,7 @@ const Q={}; SERIES.SERIES.forEach(s=>s.books.forEach(b=>{Q[s.id+'|'+b.title]=b;}
   ok('?bog: footerkontekst = univers (skjult i dialog, gendannet ved luk)',true); await p.keyboard.press('Escape'); ok('?bog luk → footer Oliver',(await p.textContent('#fq'))===SERIES.FOOTER.series.oliver);
   ok('?bog fokus tilbage på cover',await p.evaluate(()=>document.activeElement.matches('button.cover[data-s="oliver"]')));
   await ctx.close();}
- {const {ctx,p}=await open(b,BASE+'/?bog=findes-ikke',vp(1440),errs,'bogx'); ok('ukendt ?bog → almindeligt katalog',await p.evaluate(()=>!document.querySelector('#lb').classList.contains('open'))&&(await p.$$('button.cover')).length===24); await ctx.close();}
+ {const {ctx,p}=await open(b,BASE+'/?bog=findes-ikke',vp(1440),errs,'bogx'); ok('ukendt ?bog → almindeligt katalog',await p.evaluate(()=>!document.querySelector('#lb').classList.contains('open'))&&(await p.$$('button.cover')).length===25); await ctx.close();}
  {const ctx0=await b.newContext({...vp(1440),permissions:['clipboard-read','clipboard-write'],reducedMotion:'reduce'}); const p=await ctx0.newPage(); await p.goto(BASE+'/?kladde',{waitUntil:'networkidle'}); await eager(p);
   await p.click('button.cover[data-s="oliver"][data-i="0"]'); await p.click('#lbcopy'); await p.waitForTimeout(200);
   const cb=await p.evaluate(()=>navigator.clipboard.readText()); ok('Kopiér link: permanent URL + bevarer ?kladde',cb===BASE+'/universer/romaner/oliver-fra-lyngby/belonningen/?kladde='||cb===BASE+'/universer/romaner/oliver-fra-lyngby/belonningen/?kladde',cb); ok('Kopiér link feedback',(await p.textContent('#lbcopy'))==='Link kopieret');
